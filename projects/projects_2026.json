@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "year": "2026",
+  "projects": [
+    {
+      "id": "pr_2026-12-20_stories-from-the-command-line",
+      "slug": "stories-from-the-command-line",
+      "title": "Stories From the Command Line",
+      "excerpt": "A long-form technical journal filled with debugging sessions, infrastructure experiments, terminal workflows, and late-night discoveries from the developer underground.",
+      "date": "2026-12-20T12:00:00+00:00",
+      "updated": null,
+      "author": "JeBance",
+      "labels": ["linux", "cli", "writing"],
+      "cover": {
+        "src": "img/projects/stories-from-the-command-line.png",
+        "alt": "Stories From the Command Line",
+        "width": 1600,
+        "height": 900
+      },
+      "type": "project",
+      "links": {
+        "repo": null,
+        "demo": null,
+        "website": null
+      },
+      "contentUrl": "projects/content/stories-from-the-command-line.md"
+    }
+  ]
+}
