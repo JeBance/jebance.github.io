@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Записи — ALPHA</title>
+  <meta name='description' content='Заметки, разборы и эксперименты. Фильтруйте по тегам.'>
+  <link rel="canonical" href="https://jebance.github.io/posts.html">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Syne:wght@400..800&display=swap" rel="stylesheet">
+
+  <script>
+    (function () {
+      var VALID = ['matrix', 'dracula', 'nord', 'gruvbox', 'mono'];
+      var DEFAULT = 'dracula';
+      var SWITCHER_OFF = false;
+      var theme = DEFAULT;
+      if (!SWITCHER_OFF) {
+        try {
+          var saved = localStorage.getItem('alpha-theme');
+          if (saved && VALID.indexOf(saved) !== -1) theme = saved;
+        } catch (e) {}
+      }
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+
+  <script>
+    window.ALPHA = {
+      author: "jebance",
+      hostname: "jebance.github.io",
+      email: "oleg.prudkov@gmail.com",
+      careerStart: "2005-09-01",
+      projectsCompleted: 8,
+      authorStatus: "available",
+      defaultTheme: "dracula",
+      switcherOff: false,
+      themes: ["matrix","dracula","nord","gruvbox","mono"],
+      siteName: "jebance.github.io",
+      postsPerPage: 6,
+      searchJsonUrl: "search.json",
+      social: [
+        {"name":"github","icon":"fa-brands fa-github","link":"https://github.com/JeBance"},
+        {"name":"telegram","icon":"fa-brands fa-telegram","link":"https://t.me/JeBance/"},
+        {"name":"vk","icon":"fa-brands fa-vk","link":"https://vk.com/oleg.prudkov"},
+        {"name":"website","icon":"fa-solid fa-link","link":"https://jebance.github.io"}
+      ],
+      aboutDescription: "Я не усложняю.",
+      aboutRole: "Web Developer",
+      avatar: "",
+      skills: [{"name":"Python","percent":75},{"name":"JS","percent":88},{"name":"PHP","percent":97},{"name":"Linux","percent":97}]
+    };
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- begin header -->
+  <header class="header">
+  <div class="container-wide">
+    <div class="header__inner">
+
+      <div class="logo">
+        <a class="logo__name" href="index.html">ALPHA</a>
+      </div>
+
+      <nav class="main-nav" aria-label="Main menu">
+        <ul class="main-nav__list list-reset">
+          <li class="main-nav__item">
+            <a class="main-nav__link" href="index.html">
+              <span class="main-nav__checkbox">[&nbsp;]</span>
+              <span class="main-nav__label">Главная</span>
+            </a>
+          </li>
+          <li class="main-nav__item">
+            <a class="main-nav__link" href="projects.html">
+              <span class="main-nav__checkbox">[&nbsp;]</span>
+              <span class="main-nav__label">Проекты</span>
+            </a>
+          </li>
+          <li class="main-nav__item main-nav__item--active">
+            <a class="main-nav__link" href="posts.html">
+              <span class="main-nav__checkbox">[ x ]</span>
+              <span class="main-nav__label">Записи</span>
+            </a>
+          </li>
+          <li class="main-nav__item dropdown">
+            <div class="main-nav__link dropdown-toggle" aria-expanded="false" tabindex="0">
+              <span class="main-nav__checkbox">[ ▼ ]</span>
+              <span class="main-nav__label">Страницы</span>
+            </div>
+            <div class="dropdown-menu">
+              <a href="about.html" class="main-nav__link">
+                <span class="main-nav__checkbox">[&nbsp;]</span>
+                <span class="main-nav__label">About</span>
+              </a>
+              <a href="elements.html" class="main-nav__link">
+                <span class="main-nav__checkbox">[&nbsp;]</span>
+                <span class="main-nav__label">Элементы</span>
+              </a>
+              <a href="tags.html" class="main-nav__link">
+                <span class="main-nav__checkbox">[&nbsp;]</span>
+                <span class="main-nav__label">Тэги</span>
+              </a>
+            </div>
+          </li>
+          <li class="main-nav__item">
+            <a class="main-nav__link" href="contact.html">
+              <span class="main-nav__checkbox">[&nbsp;]</span>
+              <span class="main-nav__label">Контакты</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="header__themes" role="group" aria-label="Choose color theme">
+        <button class="theme-dot theme-dot--active" data-theme="matrix" aria-label="Theme: matrix" aria-pressed="true" title="matrix" style="--dot-color: #39ff14"></button>
+        <button class="theme-dot" data-theme="dracula" aria-label="Theme: dracula" aria-pressed="false" title="dracula" style="--dot-color: #bd93f9"></button>
+        <button class="theme-dot" data-theme="nord" aria-label="Theme: nord" aria-pressed="false" title="nord" style="--dot-color: #88c0d0"></button>
+        <button class="theme-dot" data-theme="gruvbox" aria-label="Theme: gruvbox" aria-pressed="false" title="gruvbox" style="--dot-color: #fabd2f"></button>
+        <button class="theme-dot" data-theme="mono" aria-label="Theme: mono" aria-pressed="false" title="mono" style="--dot-color: #aaaaaa"></button>
+      </div>
+
+      <div class="hamburger"><div></div></div>
+
+    </div>
+  </div>
+</header>
+
+<div class="nav-overlay" id="navOverlay">
+  <div class="nav-overlay__inner">
+    <button class="button button--secondary nav-close">close <span class="nav-close__hotkey">[ESC]</span></button>
+
+    <nav class="mobile-nav" aria-label="Mobile menu">
+      <div class="nav-section-title">Навигация</div>
+      <ul class="mobile-nav__list list-reset">
+        <li class="mobile-nav__item"><a class="mobile-nav__link" href="index.html"><span class="mobile-nav__number">01.</span><span class="mobile-nav__checkbox">[&nbsp;]</span><span class="mobile-nav__label">Главная</span></a></li>
+        <li class="mobile-nav__item"><a class="mobile-nav__link" href="projects.html"><span class="mobile-nav__number">02.</span><span class="mobile-nav__checkbox">[&nbsp;]</span><span class="mobile-nav__label">Проекты</span></a></li>
+        <li class="mobile-nav__item mobile-nav__item--active"><a class="mobile-nav__link" href="posts.html"><span class="mobile-nav__number">03.</span><span class="mobile-nav__checkbox">[ x ]</span><span class="mobile-nav__label">Посты</span></a></li>
+        <li class="mobile-nav__item"><a href="about.html" class="mobile-nav__link"><span class="mobile-nav__number">04.</span><span class="mobile-nav__checkbox">[&nbsp;]</span><span class="mobile-nav__label">Обо мне</span></a></li>
+        <li class="mobile-nav__item"><a href="elements.html" class="mobile-nav__link"><span class="mobile-nav__number">05.</span><span class="mobile-nav__checkbox">[&nbsp;]</span><span class="mobile-nav__label">Элементы</span></a></li>
+        <li class="mobile-nav__item"><a href="tags.html" class="mobile-nav__link"><span class="mobile-nav__number">06.</span><span class="mobile-nav__checkbox">[&nbsp;]</span><span class="mobile-nav__label">Тэги</span></a></li>
+        <li class="mobile-nav__item"><a class="mobile-nav__link" href="contact.html"><span class="mobile-nav__number">07.</span><span class="mobile-nav__checkbox">[&nbsp;]</span><span class="mobile-nav__label">Контакты</span></a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-connect">
+      <div class="nav-section-title">Connect</div>
+      <div class="social">
+        <ul class="social__list list-reset">
+          <li class="social__item"><a class="social__link" href="https://github.com/JeBance/" target="_blank" rel="noopener" aria-label="Social link"><i class="fa-brands fa-github"></i></a></li>
+          <li class="social__item"><a class="social__link" href="https://t.me/JeBance" target="_blank" rel="noopener" aria-label="Social link"><i class="fa-brands fa-telegram"></i></a></li>
+          <li class="social__item"><a class="social__link" href="https://vk.com/oleg.prudkov" target="_blank" rel="noopener" aria-label="Social link"><i class="fa-brands fa-vk"></i></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="nav-meta">ALPHA · 2026</div>
+  </div>
+</div>
+  <!-- end header -->
+
+  <!-- begin content -->
+  <main class="content" aria-label="Content">
+
+<section class="section posts-page">
+  <div class="container">
+
+    <nav class="page-breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html" class="page-breadcrumb__item">Главная</a>
+      <span class="page-breadcrumb__separator">&gt;</span>
+      <span class="page-breadcrumb__item is-active">Записи</span>
+    </nav>
+
+    <div class="grid grid-gap-7">
+      <div class="col-8 col-d-12">
+        <div class="posts-page__head">
+          <h1 class="posts-page__title">Все <span>записи.</span></h1>
+          <p class="posts-page__description">Заметки, разборы и эксперименты. Фильтруйте по тегам.</p>
+        </div>
+
+        <div class="posts-page__filters" id="postsFilters"></div>
+      </div>
+    </div>
+
+    <div class="grid grid-gap-7">
+
+      <div class="posts-page__main col-8 col-d-12">
+        <div class="post-list" id="postsList"></div>
+
+        <p class="posts-page__empty is-hidden" id="postsEmpty">Постов по этому тегу нет.</p>
+
+        <div class="posts-page__load-more" id="postsLoadMore">
+          <button type="button" class="button button--secondary" id="loadMoreBtn">Загрузить ещё</button>
+        </div>
+      </div>
+
+      <div class="posts-page__sidebar col-4 col-d-12">
+        <aside class="sidebar">
+
+          <div class="widget widget-search">
+            <div class="widget__header">
+              <span class="widget__title">Поиск по записям</span>
+            </div>
+            <div class="widget-search__box">
+              <label class="screen-reader-text" for="postsSearchInput">Поиск по записям</label>
+              <input type="text" id="postsSearchInput" class="widget-search__input" autocomplete="off" placeholder="Начните печатать...">
+              <span class="widget-search__icon"><i class="fa-solid fa-magnifying-glass"></i></span>
+            </div>
+            <ul class="search-results-list list-reset" id="postsSearchResults"></ul>
+          </div>
+
+          <div class="widget widget-featured-posts">
+            <div class="widget__header">
+              <span class="widget__title">Рекомендуем</span>
+            </div>
+            <div class="post-mini-list" id="recommendedList"></div>
+          </div>
+
+          <div class="widget widget-stats">
+            <div class="widget__header">
+              <span class="widget__title">Статистика</span>
+            </div>
+            <div class="stats-list" id="statsList"></div>
+          </div>
+
+        </aside>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+  </main>
+  <!-- end content -->
+
+  <!-- begin footer -->
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="container">
+      <div class="grid grid-gap-7">
+
+        <div class="footer__widget col-6 col-d-12">
+          <div class="footer__info">
+            <div class="footer__logo">
+              <a class="footer__logo__name" href="index.html">ALPHA</a>
+            </div>
+            <p class="footer__info__description">Простота как инженерное решение.</p>
+            <div class="social">
+              <ul class="social__list list-reset">
+                <li class="social__item"><a class="social__link" href="https://github.com/JeBance/" target="_blank" rel="noopener" aria-label="Social link"><i class="fa-brands fa-github"></i></a></li>
+                <li class="social__item"><a class="social__link" href="https://t.me/JeBance/" target="_blank" rel="noopener" aria-label="Social link"><i class="fa-brands fa-telegram"></i></a></li>
+                <li class="social__item"><a class="social__link" href="https://vk.com/oleg.prudkov" target="_blank" rel="noopener" aria-label="Social link"><i class="fa-brands fa-vk"></i></a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer__widget col-2 col-d-4 col-t-12">
+          <div class="footer-nav__left">
+            <h3 class="footer__title">Навигация</h3>
+            <div class="footer-nav__list">
+              <a class="footer-nav__link" href="index.html">Главная</a>
+              <a class="footer-nav__link" href="projects.html">Проекты</a>
+              <a class="footer-nav__link" href="posts.html">Записи</a>
+              <a class="footer-nav__link" href="contact.html">Контакты</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer__widget col-2 col-d-4 col-t-12">
+          <div class="footer-nav__right">
+            <h3 class="footer__title">Страницы</h3>
+            <div class="footer-nav__list">
+              <a class="footer-nav__link" href="about.html">About</a>
+              <a class="footer-nav__link" href="elements.html">Элементы</a>
+              <a class="footer-nav__link" href="tags.html">Тэги</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer__widget col-2 col-d-4 col-t-12">
+          <div class="footer-recent">
+            <h3 class="footer__title">Recent Posts</h3>
+            <ul class="footer-recent__list list-reset" id="footerRecentPosts"></ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="copyright">
+    <div class="container">
+      <div class="copyright__inner">
+        <div class="copyright__content">
+          2026 &copy; <a href="https://jebance.github.io">ALPHA</a>. Crafted &amp; Designed by <a href="https://github.com/JeBance">Oleg Prudkov</a>.
+        </div>
+        <div class="top" title="Top"><i class="fa-solid fa-arrow-up"></i></div>
+      </div>
+    </div>
+  </div>
+</footer>
+  <!-- end footer -->
+
+  <div class="images-overlay"></div>
+
+  <script src="js/scripts.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/posts.js"></script>
+  <script src="js/posts-list-render.js"></script>
+</body>
+</html>

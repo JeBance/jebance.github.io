@@ -580,7 +580,7 @@ document.addEventListener("DOMContentLoaded", function() {
   ================================= */
   const postList = document.querySelector(".post-list");
 
-  if (postList) {
+  if (postList && postList.querySelector(".post-list__item")) {
     const POSTS_PAGE_SIZE = cfg.postsPerPage || 6;
     const postItems = Array.prototype.slice.call(postList.querySelectorAll(".post-list__item"));
     const filterControls = document.querySelectorAll(".filter-control");
