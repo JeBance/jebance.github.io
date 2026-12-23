@@ -56,7 +56,7 @@
     headChildren.push(el('a', { class: 'article__image', href: postUrl }, [
       el('img', {
         class: 'lazy',
-        'data-src': imgSrc,
+        src: imgSrc,
         alt: imgAlt,
         loading: 'lazy'
       })
