@@ -12,12 +12,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Syne:wght@400..800&display=swap" rel="stylesheet">
 
+  <!-- Theme init (before CSS to avoid FOUC) -->
   <script src="js/theme-init.js"></script>
   <script src="js/alpha-config.js"></script>
   <link rel="stylesheet" href="css/style.css">
 </head>
 
-<body>
+<body data-page="project">
 
   <!-- begin header -->
   <header class="header">
@@ -129,19 +130,9 @@
 
 <section class="section project-page">
   <div class="container">
-
-    <nav class="page-breadcrumb" aria-label="Breadcrumb">
-      <a href="index.html" class="page-breadcrumb__item">Главная</a>
-      <span class="page-breadcrumb__separator">&gt;</span>
-      <a href="projects.html" class="page-breadcrumb__item">Проекты</a>
-      <span class="page-breadcrumb__separator">&gt;</span>
-      <span class="page-breadcrumb__item is-active" id="crumbCurrent">…</span>
-    </nav>
-
     <div id="projectRoot">
       <p class="projects-page__empty">Загрузка…</p>
     </div>
-
   </div>
 </section>
 
@@ -226,6 +217,6 @@
   <script src="js/common.js"></script>
   <script src="js/posts.js"></script>
   <script src="js/projects.js"></script>
-  <script src="js/project-render.js"></script>
+  <script src="js/detail-render.js"></script>
 </body>
 </html>
