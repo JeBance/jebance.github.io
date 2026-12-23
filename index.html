@@ -571,125 +571,13 @@
       <a class="section__more" href="posts.html">&gt; more posts</a>
     </div>
 
-    <div class="grid grid-gap-7">
+    <div class="grid grid-gap-7" id="postsGrid">
+      <!-- посты рендерятся из js/posts.js (AlphaPosts) -->
+    </div>
 
-          <div class="article col col-3 col-d-6 col-t-12">
-  <div class="article__inner">
-    <div class="article__meta">
-      <div class="article__tags">
-        <a href="tags.html" class="article__tag">Linux</a>
-        <a href="tags.html" class="article__tag">CLI</a>
-      </div>
-      <time class="article__date" datetime="2026-05-27T12:01:35+00:00">27 May, 2026</time>
-    </div>
-    <div class="article__head">
-      <a class="article__image" href="post.html">
-        <img class="lazy" data-src="images/02.jpg" alt="Why Every Developer Eventually Returns to the Terminal">
-      </a>
-    </div>
-    <div class="article__content">
-      <h2 class="article__title">
-        <a href="post.html">Why Every Developer Eventually Returns to the Terminal</a>
-      </h2>
-      <p class="article__excerpt">Modern tools come and go, but the terminal remains one of the few environments that scales with experience. This post explores why developers eventually abandon bloated workflows and rediscover the power of simplicity.</p>
-      <div class="article__info">
-          By JeBance ·
-          4 min read
-      </div>
-    </div>
-  </div>
-</div>
-
-          <div class="article col col-3 col-d-6 col-t-12">
-  <div class="article__inner">
-    <div class="article__meta">
-      <div class="article__tags">
-        <a href="tags.html" class="article__tag">Linux</a>
-        <a href="tags.html" class="article__tag">Security</a>
-      </div>
-      <time class="article__date" datetime="2026-05-26T12:01:35+00:00">26 May, 2026</time>
-    </div>
-    <div class="article__head">
-      <a class="article__image" href="post.html">
-        <img class="lazy" data-src="images/03.jpg" alt="Building Dashboards People Actually Understand">
-      </a>
-    </div>
-    <div class="article__content">
-      <h2 class="article__title">
-        <a href="post.html">Building Dashboards People Actually Understand</a>
-      </h2>
-      <p class="article__excerpt">Most dashboards are overloaded with numbers and empty charts. This article explores how to design interfaces that communicate meaning instead of just displaying metrics.</p>
-      <div class="article__info">
-          By JeBance ·
-          4 min read
-      </div>
-    </div>
-  </div>
-</div>
-
-          <div class="article col col-3 col-d-6 col-t-12">
-  <div class="article__inner">
-    <div class="article__meta">
-      <div class="article__tags">
-        <a href="tags.html" class="article__tag">DevOps</a>
-        <a href="tags.html" class="article__tag">CLI</a>
-      </div>
-      <time class="article__date" datetime="2026-05-25T12:01:35+00:00">25 May, 2026</time>
-    </div>
-    <div class="article__head">
-      <div class="video-icon">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-          <polygon points="40,30 70,50 40,70"></polygon>
-        </svg>
-      </div>
-      <a class="article__image" href="post.html">
-        <img class="lazy" data-src="images/04.jpg" alt="Late Night Deployments and Other Bad Decisions">
-      </a>
-    </div>
-    <div class="article__content">
-      <h2 class="article__title">
-        <a href="post.html">Late Night Deployments and Other Bad Decisions</a>
-      </h2>
-      <p class="article__excerpt">A story-driven post about production deployments after midnight, unexpected downtime, panic debugging, and the strange adrenaline developers secretly enjoy.</p>
-      <div class="article__info">
-          By JeBance ·
-          4 min read
-      </div>
-    </div>
-  </div>
-</div>
-
-          <div class="article col col-3 col-d-6 col-t-12">
-  <div class="article__inner">
-    <div class="article__meta">
-      <div class="article__tags">
-        <a href="tags.html" class="article__tag">Linux</a>
-      </div>
-      <time class="article__date" datetime="2026-05-24T12:01:35+00:00">24 May, 2026</time>
-    </div>
-    <div class="article__head">
-      <a class="article__image" href="post.html">
-        <img class="lazy" data-src="images/05.jpg" alt="Building a Linux Workspace That Feels Like Home">
-      </a>
-    </div>
-    <div class="article__content">
-      <h2 class="article__title">
-        <a href="post.html">Building a Linux Workspace That Feels Like Home</a>
-      </h2>
-      <p class="article__excerpt">From terminal themes to keyboard shortcuts and tiling window managers, this post documents the process of creating a development environment optimized for focus and comfort.</p>
-      <div class="article__info">
-          By JeBance ·
-          4 min read
-      </div>
-    </div>
-  </div>
-</div>
-
-    </div>
   </section>
 </div>
 <!-- end posts-section -->
-
 <!-- begin section-about -->
 <section class="section section-about">
   <div class="container">
@@ -821,5 +709,6 @@
   <script src="js/scripts.js"></script>
   <script src="js/common.js"></script>
   <script src="js/posts.js"></script>
+  <script src="js/posts-render.js"></script>
 </body>
 </html>
