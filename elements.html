@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Элементы — ALPHA</title>
+  <meta name='description' content='Демо-страница элементов: заголовки, списки, таблицы, код, callouts.'>
+  <link rel="canonical" href="https://jebance.github.io/elements.html">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Syne:wght@400..800&display=swap" rel="stylesheet">
+
+  <!-- Theme init (before CSS to avoid FOUC) -->
+  <script src="js/theme-init.js"></script>
+  <script src="js/alpha-config.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body data-page="elements">
+
+  <!-- begin header -->
+  <header class="header">
+  <div class="container-wide">
+    <div class="header__inner">
+
+      <div class="logo">
+        <a class="logo__name" href="index.html">ALPHA</a>
+      </div>
+
+      <nav class="main-nav" aria-label="Main menu">
+        <ul class="main-nav__list list-reset">
+          <li class="main-nav__item">
+            <a class="main-nav__link" href="index.html">
+              <span class="main-nav__checkbox">[&nbsp;]</span>
+              <span class="main-nav__label">Главная</span>
+            </a>
+          </li>
+          <li class="main-nav__item">
+            <a class="main-nav__link" href="projects.html">
+              <span class="main-nav__checkbox">[&nbsp;]</span>
+              <span class="main-nav__label">Проекты</span>
+            </a>
+          </li>
+          <li class="main-nav__item">
+            <a class="main-nav__link" href="posts.html">
+              <span class="main-nav__checkbox">[&nbsp;]</span>
+              <span class="main-nav__label">Записи</span>
+            </a>
+          </li>
+          <li class="main-nav__item dropdown">
+            <div class="main-nav__link dropdown-toggle" aria-expanded="false" tabindex="0">
+              <span class="main-nav__checkbox">[ ▼ ]</span>
+              <span class="main-nav__label">Страницы</span>
+            </div>
+            <div class="dropdown-menu">
+              <a href="about.html" class="main-nav__link">
+                <span class="main-nav__checkbox">[&nbsp;]</span>
+                <span class="main-nav__label">About</span>
+              </a>
+              <a href="elements.html" class="main-nav__link main-nav__link--active">
+                <span class="main-nav__checkbox">[ x ]</span>
+                <span class="main-nav__label">Элементы</span>
+              </a>
+              <a href="tags.html" class="main-nav__link">
+                <span class="main-nav__checkbox">[&nbsp;]</span>
+                <span class="main-nav__label">Тэги</span>
+              </a>
+            </div>
+          </li>
+          <li class="main-nav__item">
+            <a class="main-nav__link" href="contact.html">
+              <span class="main-nav__checkbox">[&nbsp;]</span>
+              <span class="main-nav__label">Контакты</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="header__themes" role="group" aria-label="Choose color theme">
+        <button class="theme-dot theme-dot--active" data-theme="matrix" aria-label="Theme: matrix" aria-pressed="true" title="matrix" style="--dot-color: #39ff14"></button>
+        <button class="theme-dot" data-theme="dracula" aria-label="Theme: dracula" aria-pressed="false" title="dracula" style="--dot-color: #bd93f9"></button>
+        <button class="theme-dot" data-theme="nord" aria-label="Theme: nord" aria-pressed="false" title="nord" style="--dot-color: #88c0d0"></button>
+        <button class="theme-dot" data-theme="gruvbox" aria-label="Theme: gruvbox" aria-pressed="false" title="gruvbox" style="--dot-color: #fabd2f"></button>
+        <button class="theme-dot" data-theme="mono" aria-label="Theme: mono" aria-pressed="false" title="mono" style="--dot-color: #aaaaaa"></button>
+      </div>
+
+      <div class="hamburger"><div></div></div>
+
+    </div>
+  </div>
+</header>
+
+<div class="nav-overlay" id="navOverlay">
+  <div class="nav-overlay__inner">
+    <button class="button button--secondary nav-close">close <span class="nav-close__hotkey">[ESC]</span></button>
+
+    <nav class="mobile-nav" aria-label="Mobile menu">
+      <div class="nav-section-title">Навигация</div>
+      <ul class="mobile-nav__list list-reset">
+        <li class="mobile-nav__item"><a class="mobile-nav__link" href="index.html"><span class="mobile-nav__number">01.</span><span class="mobile-nav__checkbox">[&nbsp;]</span><span class="mobile-nav__label">Главная</span></a></li>
+        <li class="mobile-nav__item"><a class="mobile-nav__link" href="projects.html"><span class="mobile-nav__number">02.</span><span class="mobile-nav__checkbox">[&nbsp;]</span><span class="mobile-nav__label">Проекты</span></a></li>
+        <li class="mobile-nav__item"><a class="mobile-nav__link" href="posts.html"><span class="mobile-nav__number">03.</span><span class="mobile-nav__checkbox">[&nbsp;]</span><span class="mobile-nav__label">Посты</span></a></li>
+        <li class="mobile-nav__item"><a href="about.html" class="mobile-nav__link"><span class="mobile-nav__number">04.</span><span class="mobile-nav__checkbox">[&nbsp;]</span><span class="mobile-nav__label">Обо мне</span></a></li>
+        <li class="mobile-nav__item mobile-nav__item--active"><a href="elements.html" class="mobile-nav__link"><span class="mobile-nav__number">05.</span><span class="mobile-nav__checkbox">[ x ]</span><span class="mobile-nav__label">Элементы</span></a></li>
+        <li class="mobile-nav__item"><a href="tags.html" class="mobile-nav__link"><span class="mobile-nav__number">06.</span><span class="mobile-nav__checkbox">[&nbsp;]</span><span class="mobile-nav__label">Тэги</span></a></li>
+        <li class="mobile-nav__item"><a class="mobile-nav__link" href="contact.html"><span class="mobile-nav__number">07.</span><span class="mobile-nav__checkbox">[&nbsp;]</span><span class="mobile-nav__label">Контакты</span></a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-connect">
+      <div class="nav-section-title">Connect</div>
+      <div class="social">
+        <ul class="social__list list-reset">
+          <li class="social__item"><a class="social__link" href="https://github.com/JeBance/" target="_blank" rel="noopener" aria-label="Social link"><i class="fa-brands fa-github"></i></a></li>
+          <li class="social__item"><a class="social__link" href="https://t.me/JeBance" target="_blank" rel="noopener" aria-label="Social link"><i class="fa-brands fa-telegram"></i></a></li>
+          <li class="social__item"><a class="social__link" href="https://vk.com/oleg.prudkov" target="_blank" rel="noopener" aria-label="Social link"><i class="fa-brands fa-vk"></i></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="nav-meta">ALPHA · 2026</div>
+  </div>
+</div>
+  <!-- end header -->
+
+  <!-- begin content -->
+  <main class="content" aria-label="Content">
+
+<section class="section page-page">
+  <div class="container">
+
+    <div class="grid grid-gap-7">
+      <div class="col-8 col-d-12">
+        <nav class="page-breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html" class="page-breadcrumb__item">Главная</a>
+          <span class="page-breadcrumb__separator">&gt;</span>
+          <span class="page-breadcrumb__item is-active">Элементы</span>
+        </nav>
+
+        <div class="page-head">
+          <h1 class="page-title">Элементы</h1>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-gap-7">
+
+      <div class="page-page__main col-8 col-d-12">
+        <article class="page">
+          <div class="page__content">
+
+            <p>Параграф выглядит так — здесь можно показать, как выглядит основной текст на странице. Этот раздел — демонстрация стилей: заголовки, списки, таблицы, цитаты, callouts, код, изображения, галерея и embed.</p>
+
+            <hr />
+
+            <h2 id="headings-by-default">Заголовки по умолчанию:</h2>
+            <h1 id="h1">H1 — стиль заголовка первого уровня</h1>
+            <h2 id="h2">H2 — стиль заголовка второго уровня</h2>
+            <h3 id="h3">H3 — стиль заголовка третьего уровня</h3>
+            <h4 id="h4">H4 — стиль заголовка четвёртого уровня</h4>
+            <h5 id="h5">H5 — стиль заголовка пятого уровня</h5>
+            <h6 id="h6">H6 — стиль заголовка шестого уровня</h6>
+
+            <hr />
+
+            <h2 id="lists">Списки</h2>
+
+            <h3 id="ordered-list-example">Нумерованный список:</h3>
+            <ol>
+              <li>Первый пункт нумерованного списка.</li>
+              <li>Второй пункт нумерованного списка.</li>
+              <li>Третий пункт нумерованного списка.</li>
+              <li>Четвёртый пункт нумерованного списка.</li>
+              <li>Пятый пункт нумерованного списка.</li>
+            </ol>
+
+            <hr />
+
+            <h3 id="unordered-list-example">Маркированный список:</h3>
+            <ul>
+              <li>Первый пункт маркированного списка.</li>
+              <li>Второй пункт маркированного списка.</li>
+              <li>Третий пункт маркированного списка.</li>
+              <li>Четвёртый пункт маркированного списка.</li>
+              <li>Пятый пункт маркированного списка.</li>
+            </ul>
+
+            <hr />
+
+            <h2 id="table">Таблица</h2>
+
+            <div class="table-container">
+              <table>
+                <tr><th>Header 1</th><th>Header 2</th><th>Header 3</th><th>Header 4</th><th>Header 5</th></tr>
+                <tr><td>Row:1 Cell:1</td><td>Row:1 Cell:2</td><td>Row:1 Cell:3</td><td>Row:1 Cell:4</td><td>Row:1 Cell:5</td></tr>
+                <tr><td>Row:2 Cell:1</td><td>Row:2 Cell:2</td><td>Row:2 Cell:3</td><td>Row:2 Cell:4</td><td>Row:2 Cell:5</td></tr>
+                <tr><td>Row:3 Cell:1</td><td>Row:3 Cell:2</td><td>Row:3 Cell:3</td><td>Row:3 Cell:4</td><td>Row:3 Cell:5</td></tr>
+                <tr><td>Row:4 Cell:1</td><td>Row:4 Cell:2</td><td>Row:4 Cell:3</td><td>Row:4 Cell:4</td><td>Row:4 Cell:5</td></tr>
+                <tr><td>Row:5 Cell:1</td><td>Row:5 Cell:2</td><td>Row:5 Cell:3</td><td>Row:5 Cell:4</td><td>Row:5 Cell:5</td></tr>
+                <tr><td>Row:6 Cell:1</td><td>Row:6 Cell:2</td><td>Row:6 Cell:3</td><td>Row:6 Cell:4</td><td>Row:6 Cell:5</td></tr>
+              </table>
+            </div>
+
+            <hr />
+
+            <h2 id="quotes">Цитаты</h2>
+
+            <blockquote>
+              <p>Чем дольше я живу, тем больше убеждаюсь, что никогда ни в чём не ошибаюсь, а все усилия, которые я так смиренно прилагал, чтобы проверить свои представления, лишь тратили моё время впустую!</p>
+            </blockquote>
+
+            <div class="language-html highlighter-rouge"><div class="highlight"><pre class="highlight"><code>&gt; Чем дольше я живу, тем больше убеждаюсь, что никогда ни в чём не ошибаюсь...
+</code></pre></div></div>
+
+            <hr />
+
+            <h2 id="callouts">Callouts</h2>
+
+            <p class="note">Полезная информация, которую пользователь должен знать, даже при беглом просмотре.</p>
+            <p class="tip">Полезный совет, как сделать что-то лучше или проще.</p>
+            <p class="important">Ключевая информация, необходимая для достижения цели.</p>
+            <p class="warning">Срочная информация, требующая немедленного внимания, чтобы избежать проблем.</p>
+            <p class="caution">Предупреждение о рисках или негативных последствиях действий.</p>
+
+            <div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{: .note }
+Полезная информация, которую пользователь должен знать...
+</code></pre></div></div>
+
+            <div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{: .tip }
+Полезный совет, как сделать что-то лучше...
+</code></pre></div></div>
+
+            <div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{: .important }
+Ключевая информация, необходимая для достижения цели.
+</code></pre></div></div>
+
+            <div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{: .warning }
+Срочная информация, требующая немедленного внимания...
+</code></pre></div></div>
+
+            <div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>{: .caution }
+Предупреждение о рисках или негативных последствиях.
+</code></pre></div></div>
+
+            <hr />
+
+            <h2 id="syntax-highlighter">Подсветка синтаксиса</h2>
+
+            <div class="language-css highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">body</span> <span class="p">{</span>
+  <span class="nl">margin</span><span class="p">:</span> <span class="m">0</span><span class="p">;</span>
+  <span class="nl">display</span><span class="p">:</span> <span class="nb">flex</span><span class="p">;</span>
+  <span class="nl">justify-content</span><span class="p">:</span> <span class="nb">center</span><span class="p">;</span>
+  <span class="nl">align-items</span><span class="p">:</span> <span class="nb">center</span><span class="p">;</span>
+  <span class="nl">height</span><span class="p">:</span> <span class="m">100vh</span><span class="p">;</span>
+  <span class="nl">width</span><span class="p">:</span> <span class="m">100vw</span><span class="p">;</span>
+  <span class="nl">background-color</span><span class="p">:</span> <span class="nx">#1c2021</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="nt">li</span> <span class="p">{</span>
+  <span class="nl">width</span><span class="p">:</span> <span class="m">200px</span><span class="p">;</span>
+  <span class="nl">min-height</span><span class="p">:</span> <span class="m">250px</span><span class="p">;</span>
+  <span class="nl">border</span><span class="p">:</span> <span class="m">1px</span> <span class="nb">solid</span> <span class="nx">#000</span><span class="p">;</span>
+  <span class="nl">display</span><span class="p">:</span> <span class="nb">inline-block</span><span class="p">;</span>
+  <span class="nl">vertical-align</span><span class="p">:</span> <span class="nb">top</span><span class="p">;</span>
+  <span class="nl">margin</span><span class="p">:</span> <span class="m">5px</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+            <div class="language-js highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nf">$</span><span class="p">(</span><span class="dl">'</span><span class="s1">.top</span><span class="dl">'</span><span class="p">).</span><span class="nf">click</span><span class="p">(</span><span class="nf">function </span><span class="p">()</span> <span class="p">{</span>
+  <span class="nf">$</span><span class="p">(</span><span class="dl">'</span><span class="s1">html, body</span><span class="dl">'</span><span class="p">).</span><span class="nf">stop</span><span class="p">().</span><span class="nf">animate</span><span class="p">({</span> <span class="na">scrollTop</span><span class="p">:</span> <span class="mi">0</span> <span class="p">},</span> <span class="dl">'</span><span class="s1">slow</span><span class="dl">'</span><span class="p">,</span> <span class="dl">'</span><span class="s1">swing</span><span class="dl">'</span><span class="p">);</span>
+<span class="p">});</span>
+<span class="nf">$</span><span class="p">(</span><span class="nb">window</span><span class="p">).</span><span class="nf">scroll</span><span class="p">(</span><span class="nf">function </span><span class="p">()</span> <span class="p">{</span>
+  <span class="k">if </span><span class="p">(</span><span class="nf">$</span><span class="p">(</span><span class="k">this</span><span class="p">).</span><span class="nf">scrollTop</span><span class="p">()</span> <span class="o">&gt;</span> <span class="nf">$</span><span class="p">(</span><span class="nb">window</span><span class="p">).</span><span class="nf">height</span><span class="p">())</span> <span class="p">{</span>
+    <span class="nf">$</span><span class="p">(</span><span class="dl">'</span><span class="s1">.top</span><span class="dl">'</span><span class="p">).</span><span class="nf">addClass</span><span class="p">(</span><span class="dl">"</span><span class="s2">top-active</span><span class="dl">"</span><span class="p">);</span>
+  <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+    <span class="nf">$</span><span class="p">(</span><span class="dl">'</span><span class="s1">.top</span><span class="dl">'</span><span class="p">).</span><span class="nf">removeClass</span><span class="p">(</span><span class="dl">"</span><span class="s2">top-active</span><span class="dl">"</span><span class="p">);</span>
+  <span class="p">};</span>
+<span class="p">});</span>
+</code></pre></div></div>
+
+            <hr />
+
+            <h2 id="images">Изображения</h2>
+
+            <p><img src="img/project-6.jpg" alt="Coding" />
+            <em>Debugging the Real World</em></p>
+
+            <div class="gallery-box">
+              <div class="gallery gallery-columns-2">
+                <figure class="gallery__image">
+                  <img src="img/project-2.jpg" loading="lazy" alt="Lifestyle" />
+                  <figcaption class="gallery__image__caption">Live Coding After Midnight</figcaption>
+                </figure>
+                <figure class="gallery__image">
+                  <img src="img/project-3.jpg" loading="lazy" alt="Inspiration" />
+                  <figcaption class="gallery__image__caption">Small Tools for Deep Work</figcaption>
+                </figure>
+                <figure class="gallery__image">
+                  <img src="img/project-4.jpg" loading="lazy" alt="Friends" />
+                  <figcaption class="gallery__image__caption">Small Tools for Deep Work</figcaption>
+                </figure>
+                <figure class="gallery__image">
+                  <img src="img/project-5.jpg" loading="lazy" alt="Files" />
+                  <figcaption class="gallery__image__caption">Your Files Your Infrastructure</figcaption>
+                </figure>
+              </div>
+              <em>Галерея изображений</em>
+            </div>
+
+            <hr />
+
+            <h2 id="youtube-embed">YouTube Embed</h2>
+
+            <p><iframe src="https://www.youtube.com/embed/eItOR9tLfuM?si=pcgT1w0hTfvm5mM9" loading="lazy" frameborder="0" allowfullscreen=""></iframe></p>
+
+            <hr />
+
+            <h2 id="vimeo-embed">Vimeo Embed</h2>
+
+            <p><iframe src="https://player.vimeo.com/video/148003889?h=d36b8b4cbb" loading="lazy" width="640" height="360" frameborder="0" allowfullscreen=""></iframe></p>
+
+          </div>
+        </article>
+      </div>
+
+      <div class="page-page__sidebar col-4 col-d-12">
+        <aside class="sidebar">
+
+          <div class="widget widget-featured-posts">
+            <div class="widget__header">
+              <span class="widget__title">Рекомендуем</span>
+            </div>
+            <div class="post-mini-list" id="recommendedList"></div>
+          </div>
+
+          <div class="widget widget-tags">
+            <div class="widget__header">
+              <span class="widget__title">Теги</span>
+            </div>
+            <div class="tag-cloud" id="tagsCloud"></div>
+          </div>
+
+        </aside>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+  </main>
+  <!-- end content -->
+
+  <!-- begin footer -->
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="container">
+      <div class="grid grid-gap-7">
+
+        <div class="footer__widget col-6 col-d-12">
+          <div class="footer__info">
+            <div class="footer__logo">
+              <a class="footer__logo__name" href="index.html">ALPHA</a>
+            </div>
+            <p class="footer__info__description">Простота как инженерное решение.</p>
+            <div class="social">
+              <ul class="social__list list-reset">
+                <li class="social__item"><a class="social__link" href="https://github.com/JeBance/" target="_blank" rel="noopener" aria-label="Social link"><i class="fa-brands fa-github"></i></a></li>
+                <li class="social__item"><a class="social__link" href="https://t.me/JeBance/" target="_blank" rel="noopener" aria-label="Social link"><i class="fa-brands fa-telegram"></i></a></li>
+                <li class="social__item"><a class="social__link" href="https://vk.com/oleg.prudkov" target="_blank" rel="noopener" aria-label="Social link"><i class="fa-brands fa-vk"></i></a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer__widget col-2 col-d-4 col-t-12">
+          <div class="footer-nav__left">
+            <h3 class="footer__title">Навигация</h3>
+            <div class="footer-nav__list">
+              <a class="footer-nav__link" href="index.html">Главная</a>
+              <a class="footer-nav__link" href="projects.html">Проекты</a>
+              <a class="footer-nav__link" href="posts.html">Записи</a>
+              <a class="footer-nav__link" href="contact.html">Контакты</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer__widget col-2 col-d-4 col-t-12">
+          <div class="footer-nav__right">
+            <h3 class="footer__title">Страницы</h3>
+            <div class="footer-nav__list">
+              <a class="footer-nav__link" href="about.html">About</a>
+              <a class="footer-nav__link" href="elements.html">Элементы</a>
+              <a class="footer-nav__link" href="tags.html">Тэги</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer__widget col-2 col-d-4 col-t-12">
+          <div class="footer-recent">
+            <h3 class="footer__title">Recent Posts</h3>
+            <ul class="footer-recent__list list-reset" id="footerRecentPosts"></ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="copyright">
+    <div class="container">
+      <div class="copyright__inner">
+        <div class="copyright__content">
+          2026 &copy; <a href="https://jebance.github.io">ALPHA</a>. Crafted &amp; Designed by <a href="https://github.com/JeBance">Oleg Prudkov</a>.
+        </div>
+        <div class="top" title="Top"><i class="fa-solid fa-arrow-up"></i></div>
+      </div>
+    </div>
+  </div>
+</footer>
+  <!-- end footer -->
+
+  <div class="images-overlay"></div>
+
+  <script src="js/scripts.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/posts.js"></script>
+  <script src="js/elements-render.js"></script>
+</body>
+</html>
