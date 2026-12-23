@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "month": "2026-12",
+  "posts": [
+    {
+      "id": "p_2026-12-27_terminal-returns",
+      "slug": "why-every-developer-eventually-returns-to-the-terminal",
+      "title": "Why Every Developer Eventually Returns to the Terminal",
+      "excerpt": "Modern tools come and go, but the terminal remains one of the few environments that scales with experience. This post explores why developers eventually abandon bloated workflows and rediscover the power of simplicity.",
+      "date": "2026-12-27T12:01:35+00:00",
+      "updated": null,
+      "author": "JeBance",
+      "readingTime": 4,
+      "tags": ["linux", "cli"],
+      "cover": {
+        "src": "img/posts/why-every-developer-eventually-returns-to-the-terminal.png",
+        "alt": "Why Every Developer Eventually Returns to the Terminal",
+        "width": 1600,
+        "height": 900
+      },
+      "type": "article",
+      "video": null,
+      "contentUrl": "posts/content/why-every-developer-eventually-returns-to-the-terminal.md"
+    },
+    {
+      "id": "p_2026-12-26_dashboards",
+      "slug": "building-dashboards-people-actually-understand",
+      "title": "Building Dashboards People Actually Understand",
+      "excerpt": "Most dashboards are overloaded with numbers and empty charts. This article explores how to design interfaces that communicate meaning instead of just displaying metrics.",
+      "date": "2026-12-26T12:01:35+00:00",
+      "updated": null,
+      "author": "JeBance",
+      "readingTime": 4,
+      "tags": ["linux", "security"],
+      "cover": {
+        "src": "img/posts/building-dashboards-people-actually-understand.png",
+        "alt": "Building Dashboards People Actually Understand",
+        "width": 1600,
+        "height": 900
+      },
+      "type": "article",
+      "video": null,
+      "contentUrl": "posts/content/building-dashboards-people-actually-understand.md"
+    },
+    {
+      "id": "p_2026-12-25_late-night-deployments",
+      "slug": "late-night-deployments-and-other-bad-decisions",
+      "title": "Late Night Deployments and Other Bad Decisions",
+      "excerpt": "A story-driven post about production deployments after midnight, unexpected downtime, panic debugging, and the strange adrenaline developers secretly enjoy.",
+      "date": "2026-12-25T12:01:35+00:00",
+      "updated": null,
+      "author": "JeBance",
+      "readingTime": 4,
+      "tags": ["devops", "cli"],
+      "cover": {
+        "src": "img/posts/late-night-deployments-and-other-bad-decisions.png",
+        "alt": "Late Night Deployments and Other Bad Decisions",
+        "width": 1600,
+        "height": 900
+      },
+      "type": "video",
+      "video": {
+        "provider": "youtube",
+        "id": "dQw4w9WgXcQ",
+        "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+      },
+      "contentUrl": "posts/content/late-night-deployments-and-other-bad-decisions.md"
+    },
+    {
+      "id": "p_2026-12-24_linux-workspace",
+      "slug": "building-a-linux-workspace-that-feels-like-home",
+      "title": "Building a Linux Workspace That Feels Like Home",
+      "excerpt": "From terminal themes to keyboard shortcuts and tiling window managers, this post documents the process of creating a development environment optimized for focus and comfort.",
+      "date": "2026-12-24T12:01:35+00:00",
+      "updated": null,
+      "author": "JeBance",
+      "readingTime": 4,
+      "tags": ["linux"],
+      "cover": {
+        "src": "img/posts/building-a-linux-workspace-that-feels-like-home.png",
+        "alt": "Building a Linux Workspace That Feels Like Home",
+        "width": 1600,
+        "height": 900
+      },
+      "type": "article",
+      "video": null,
+      "contentUrl": "posts/content/building-a-linux-workspace-that-feels-like-home.md"
+    }
+  ]
+}
