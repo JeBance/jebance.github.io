@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CMS — ALPHA</title>
+  <meta name='description' content='CMS.'>
+  <link rel="canonical" href="https://jebance.github.io/cms.html">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Syne:wght@400..800&family=WDXL+Lubrifont+TC&display=swap" rel="stylesheet">
+
+  <script src="js/theme-init.js"></script>
+  <script src="js/alpha-config.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body data-page="cms">
+
+  <header class="header">
+  <div class="container-wide">
+    <div class="header__inner">
+      <div class="logo"><a class="logo__name" href="index.html">ALPHA</a></div>
+      <nav class="main-nav" aria-label="Main menu">
+        <ul class="main-nav__list list-reset">
+          <li class="main-nav__item"><a class="main-nav__link" href="index.html"><span class="main-nav__checkbox">[&nbsp;]</span><span class="main-nav__label">Главная</span></a></li>
+          <li class="main-nav__item"><a class="main-nav__link" href="cms.html"><span class="main-nav__checkbox">[ x ]</span><span class="main-nav__label">CMS</span></a></li>
+        </ul>
+      </nav>
+      <div class="header__themes" role="group" aria-label="Choose color theme">
+        <button class="theme-dot theme-dot--active" data-theme="matrix" aria-label="Theme: matrix" aria-pressed="true" title="matrix" style="--dot-color: #39ff14"></button>
+        <button class="theme-dot" data-theme="dracula" aria-label="Theme: dracula" aria-pressed="false" title="dracula" style="--dot-color: #bd93f9"></button>
+        <button class="theme-dot" data-theme="nord" aria-label="Theme: nord" aria-pressed="false" title="nord" style="--dot-color: #88c0d0"></button>
+        <button class="theme-dot" data-theme="gruvbox" aria-label="Theme: gruvbox" aria-pressed="false" title="gruvbox" style="--dot-color: #fabd2f"></button>
+        <button class="theme-dot" data-theme="mono" aria-label="Theme: mono" aria-pressed="false" title="mono" style="--dot-color: #aaaaaa"></button>
+      </div>
+      <div class="hamburger"><div></div></div>
+    </div>
+  </div>
+</header>
+
+  <main class="content" aria-label="Content">
+    <section class="section">
+      <div class="container">
+        <div id="cmsRoot">
+          <p class="posts-page__empty">Загрузка…</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="copyright">
+      <div class="container">
+        <div class="copyright__inner">
+          <div class="copyright__content">2026 &copy; <a href="https://jebance.github.io">ALPHA</a>.</div>
+          <div class="top" title="Top"><i class="fa-solid fa-arrow-up"></i></div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/scripts.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/cms.js"></script>
+</body>
+</html>
