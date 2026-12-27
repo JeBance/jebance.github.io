@@ -12,13 +12,24 @@
     { page: 'home',     label: 'Главная',  href: 'index.html' },
     { page: 'projects', label: 'Проекты',  href: 'projects.html' },
     { page: 'posts',    label: 'Записи',   href: 'posts.html' },
-    { page: 'about',    label: 'Обо мне',    href: 'about.html', inDropdown: true },
-    { page: 'elements', label: 'Элементы', href: 'elements.html', inDropdown: true },
-    { page: 'tags',     label: 'Тэги',     href: 'tags.html', inDropdown: true },
-    { page: 'admin',  label: 'Админка', href: 'admin.html' }
+    { page: 'contact',  label: 'Админка',  href: 'admin.html' }
+  ];
+
+  const DROPDOWN = [
+    { page: 'about',    label: 'About',    href: 'about.html' },
+    { page: 'elements', label: 'Элементы', href: 'elements.html' },
+    { page: 'tags',     label: 'Тэги',     href: 'tags.html' }
   ];
 
   const SOCIAL = (window.ALPHA && window.ALPHA.social) || [];
+
+  const THEMES = [
+    { id: 'matrix',  color: '#39ff14' },
+    { id: 'dracula', color: '#bd93f9' },
+    { id: 'nord',    color: '#88c0d0' },
+    { id: 'gruvbox', color: '#fabd2f' },
+    { id: 'mono',    color: '#aaaaaa' }
+  ];
 
   /* ---------- helpers ---------- */
   function el(tag, attrs, children) {
@@ -41,12 +52,15 @@
   }
 
   function isActive(page) {
-    return PAGE === page || (page === 'posts' && PAGE === 'post') || (page === 'projects' && PAGE === 'project');
+    return PAGE === page
+      || (page === 'posts' && PAGE === 'post')
+      || (page === 'projects' && PAGE === 'project')
+      || (page === 'contact' && PAGE === 'admin');
   }
 
   /* ---------- шапка ---------- */
   function buildHeader() {
-    const navItems = NAV.filter(function (n) { return !n.inDropdown; }).map(function (n) {
+    const navItems = NAV.map(function (n) {
       const active = isActive(n.page);
       return el('li', { class: 'main-nav__item' + (active ? ' main-nav__item--active' : '') }, [
         el('a', { class: 'main-nav__link', href: n.href }, [
@@ -56,32 +70,35 @@
       ]);
     });
 
-    const dropdownItems = NAV.filter(function (n) { return n.inDropdown; });
-    const dropdownActive = dropdownItems.some(function (n) { return isActive(n.page); });
+    const dropdownActive = DROPDOWN.some(function (n) { return isActive(n.page); });
+    const dropdownItems = DROPDOWN.map(function (n) {
+      const active = isActive(n.page);
+      return el('a', { href: n.href, class: 'main-nav__link' + (active ? ' main-nav__link--active' : '') }, [
+        el('span', { class: 'main-nav__checkbox', text: active ? '[ x ]' : '[ ]' }),
+        el('span', { class: 'main-nav__label', text: n.label })
+      ]);
+    });
 
     const dropdown = el('li', { class: 'main-nav__item dropdown' }, [
-      el('div', { class: 'main-nav__link dropdown-toggle', 'aria-expanded': 'false', tabindex: '0' }, [
-        el('span', { class: 'main-nav__checkbox', text: '[ ▼ ]' }),
+      el('div', {
+        class: 'main-nav__link dropdown-toggle',
+        'aria-expanded': 'false',
+        tabindex: '0'
+      }, [
+        el('span', { class: 'main-nav__checkbox', text: dropdownActive ? '[ x ]' : '[ ▼ ]' }),
         el('span', { class: 'main-nav__label', text: 'Страницы' })
       ]),
-      el('div', { class: 'dropdown-menu' }, dropdownItems.map(function (n) {
-        const active = isActive(n.page);
-        return el('a', { href: n.href, class: 'main-nav__link' + (active ? ' main-nav__link--active' : '') }, [
-          el('span', { class: 'main-nav__checkbox', text: active ? '[ x ]' : '[ ]' }),
-          el('span', { class: 'main-nav__label', text: n.label })
-        ]);
-      }))
+      el('div', { class: 'dropdown-menu' }, dropdownItems)
     ]);
 
-    const themeDots = ['matrix', 'dracula', 'nord', 'gruvbox', 'mono'].map(function (t) {
-      const colors = { matrix: '#39ff14', dracula: '#bd93f9', nord: '#88c0d0', gruvbox: '#fabd2f', mono: '#aaaaaa' };
+    const themeDots = THEMES.map(function (t) {
       return el('button', {
         class: 'theme-dot',
-        'data-theme': t,
-        'aria-label': 'Theme: ' + t,
+        'data-theme': t.id,
+        'aria-label': 'Theme: ' + t.id,
         'aria-pressed': 'false',
-        title: t,
-        style: '--dot-color: ' + colors[t]
+        title: t.id,
+        style: '--dot-color: ' + t.color
       });
     });
 
@@ -103,7 +120,8 @@
 
   /* ---------- мобильное меню ---------- */
   function buildNavOverlay() {
-    const items = NAV.map(function (n, i) {
+    const allItems = NAV.concat(DROPDOWN);
+    const items = allItems.map(function (n, i) {
       const active = isActive(n.page);
       return el('li', { class: 'mobile-nav__item' + (active ? ' mobile-nav__item--active' : '') }, [
         el('a', { class: 'mobile-nav__link', href: n.href }, [
@@ -147,8 +165,6 @@
 
   /* ---------- футер ---------- */
   function buildFooter() {
-    const cfg = window.ALPHA || {};
-
     const navLinks = [
       ['index.html', 'Главная'],
       ['projects.html', 'Проекты'],
@@ -158,12 +174,8 @@
       return el('a', { class: 'footer-nav__link', href: l[0], text: l[1] });
     });
 
-    const pageLinks = [
-      ['about.html', 'About'],
-      ['elements.html', 'Элементы'],
-      ['tags.html', 'Тэги']
-    ].map(function (l) {
-      return el('a', { class: 'footer-nav__link', href: l[0], text: l[1] });
+    const pageLinks = DROPDOWN.map(function (n) {
+      return el('a', { class: 'footer-nav__link', href: n.href, text: n.label });
     });
 
     const socials = SOCIAL.map(function (s) {
