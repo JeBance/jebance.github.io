@@ -6,6 +6,7 @@
     --radius-global: 3px;
     --transition-global: all .3s ease;
     --font-display: 'Syne', Helvetica, Arial, sans-serif;
+    --font-display-ru: 'WDXL Lubrifont TC', 'Syne', Helvetica, Arial, sans-serif;
     --font-mono: 'IBM Plex Mono', "Courier New", "Lucida Console", Monaco, monospace;
     --font-family-base: var(--font-mono);
     --font-size-base: 16px;
@@ -16844,4 +16845,26 @@ img.lazy.lazy--loaded {
   .page__content .skill-cell {
     flex-basis: 100%;
   }
+}
+
+/* =====================================================
+   Русские заголовки — WDXL Lubrifont TC
+   (у шрифта только Regular 400, поэтому font-weight: 400)
+   ===================================================== */
+.section__title,
+.page-title,
+.post-title,
+.project-title,
+.article__title,
+.post-list__title,
+.project-card__title,
+.client-name,
+.repo-name,
+.tags-page__title,
+.tags-page__index-name,
+.posts-page__title,
+.projects-page__title,
+.hero-page__title {
+  font-family: var(--font-display-ru);
+  font-weight: 400;
 }
