@@ -3,6 +3,28 @@
   "month": "2026-12",
   "posts": [
     {
+      "id": "p_2026-12-27_почему-каждый-разработчик-возвращается-в-терминал",
+      "slug": "почему-каждый-разработчик-возвращается-в-терминал",
+      "title": "Почему каждый разработчик возвращается в терминал",
+      "excerpt": "Современные инструменты приходят и уходят, а терминал остаётся средой, которая растёт вместе с опытом.",
+      "date": "2026-12-27T14:48:25.600Z",
+      "updated": null,
+      "author": "JeBance",
+      "readingTime": 1,
+      "tags": [
+        "linux",
+        "cli",
+        "terminal"
+      ],
+      "cover": {
+        "src": "img/posts/почему-каждый-разработчик-возвращается-в-терминал.webp",
+        "alt": "Почему каждый разработчик возвращается в терминал"
+      },
+      "type": "article",
+      "video": null,
+      "contentUrl": "posts/content/почему-каждый-разработчик-возвращается-в-терминал.md"
+    },
+    {
       "id": "p_2026-12-27_terminal-returns",
       "slug": "why-every-developer-eventually-returns-to-the-terminal",
       "title": "Why Every Developer Eventually Returns to the Terminal",
@@ -11,7 +33,10 @@
       "updated": null,
       "author": "JeBance",
       "readingTime": 4,
-      "tags": ["linux", "cli"],
+      "tags": [
+        "linux",
+        "cli"
+      ],
       "cover": {
         "src": "img/posts/why-every-developer-eventually-returns-to-the-terminal.webp",
         "alt": "Why Every Developer Eventually Returns to the Terminal",
@@ -31,7 +56,10 @@
       "updated": null,
       "author": "JeBance",
       "readingTime": 4,
-      "tags": ["linux", "security"],
+      "tags": [
+        "linux",
+        "security"
+      ],
       "cover": {
         "src": "img/posts/building-dashboards-people-actually-understand.webp",
         "alt": "Building Dashboards People Actually Understand",
@@ -51,7 +79,10 @@
       "updated": null,
       "author": "JeBance",
       "readingTime": 4,
-      "tags": ["devops", "cli"],
+      "tags": [
+        "devops",
+        "cli"
+      ],
       "cover": {
         "src": "img/posts/late-night-deployments-and-other-bad-decisions.webp",
         "alt": "Late Night Deployments and Other Bad Decisions",
@@ -75,7 +106,9 @@
       "updated": null,
       "author": "JeBance",
       "readingTime": 4,
-      "tags": ["linux"],
+      "tags": [
+        "linux"
+      ],
       "cover": {
         "src": "img/posts/building-a-linux-workspace-that-feels-like-home.webp",
         "alt": "Building a Linux Workspace That Feels Like Home",
