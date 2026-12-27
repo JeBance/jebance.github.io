@@ -306,8 +306,12 @@
     ]);
 
     const tags = field('tags (через запятую)', 'cms-tags', 'text', existing ? (existing.tags || []).join(', ') : '');
+    const currentCover = existing && existing.cover ? existing.cover.src : '';
     const cover = el('div', { class: 'form__group' }, [
       el('label', { class: 'form__label', for: 'cms-cover', text: 'cover (картинка)' }),
+      currentCover
+        ? el('p', { class: 'cms-cover-current', style: 'margin:0 0 6px;font-size:11px;color:var(--color-text-dim);', text: currentCover })
+        : null,
       el('input', { class: 'form__input', id: 'cms-cover', type: 'file', accept: 'image/*' })
     ]);
 
@@ -337,6 +341,9 @@
       const slugVal = form.querySelector('#cms-slug').value.trim() || slugify(form.querySelector('#cms-title').value);
       const md = form.querySelector('#cms-content').value;
       const coverFile = form.querySelector('#cms-cover').files[0];
+      const coverSrc = coverFile
+        ? 'img/posts/' + slugVal + '.webp'
+        : (existing && existing.cover ? existing.cover.src : 'img/posts/' + slugVal + '.webp');
 
       const post = {
         slug: slugVal,
@@ -347,7 +354,7 @@
         author: form.querySelector('#cms-author').value.trim() || auth.login || '',
         readingTime: readingTime(md),
         type: 'article',
-        cover: { src: 'img/posts/' + slugVal + '.webp', alt: form.querySelector('#cms-title').value.trim() }
+        cover: { src: coverSrc, alt: form.querySelector('#cms-title').value.trim() }
       };
 
       const mdPath = 'posts/content/' + slugVal + '.md';
@@ -417,8 +424,12 @@
     const repoUrl = field('links.repo', 'cms-repo', 'text', existing ? (existing.links && existing.links.repo) || '' : '');
     const demoUrl = field('links.demo', 'cms-demo', 'text', existing ? (existing.links && existing.links.demo) || '' : '');
     const websiteUrl = field('links.website', 'cms-website', 'text', existing ? (existing.links && existing.links.website) || '' : '');
+    const currentCover = existing && existing.cover ? existing.cover.src : '';
     const cover = el('div', { class: 'form__group' }, [
       el('label', { class: 'form__label', for: 'cms-cover', text: 'cover (картинка)' }),
+      currentCover
+        ? el('p', { class: 'cms-cover-current', style: 'margin:0 0 6px;font-size:11px;color:var(--color-text-dim);', text: currentCover })
+        : null,
       el('input', { class: 'form__input', id: 'cms-cover', type: 'file', accept: 'image/*' })
     ]);
 
@@ -446,6 +457,9 @@
       const slugVal = form.querySelector('#cms-slug').value.trim() || slugify(form.querySelector('#cms-title').value);
       const md = form.querySelector('#cms-content').value;
       const coverFile = form.querySelector('#cms-cover').files[0];
+      const coverSrc = coverFile
+        ? 'img/projects/' + slugVal + '.webp'
+        : (existing && existing.cover ? existing.cover.src : 'img/projects/' + slugVal + '.webp');
 
       const project = {
         slug: slugVal,
@@ -455,7 +469,7 @@
         labels: form.querySelector('#cms-labels').value.split(',').map(function (s) { return s.trim().toLowerCase(); }).filter(Boolean),
         author: form.querySelector('#cms-author').value.trim() || auth.login || '',
         type: 'project',
-        cover: { src: 'img/projects/' + slugVal + '.webp', alt: form.querySelector('#cms-title').value.trim() },
+        cover: { src: coverSrc, alt: form.querySelector('#cms-title').value.trim() },
         links: {
           repo: form.querySelector('#cms-repo').value.trim() || null,
           demo: form.querySelector('#cms-demo').value.trim() || null,
