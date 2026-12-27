@@ -275,36 +275,46 @@
       ]);
     }
 
+    /* --- main --- */
     const title = field('title', 'cms-title', 'text', existing ? existing.title : '');
     const slug = field('slug', 'cms-slug', 'text', existing ? existing.slug : '', 'auto');
-    const date = field('date', 'cms-date', 'text', existing ? existing.date : new Date().toISOString());
     const excerpt = field('excerpt', 'cms-excerpt', 'text', existing ? existing.excerpt : '');
-    const tags = field('tags (через запятую)', 'cms-tags', 'text', existing ? (existing.tags || []).join(', ') : '');
-    const author = field('author', 'cms-author', 'text', existing ? existing.author : (auth.login || ''));
-    const cover = el('div', { class: 'form__group' }, [
-      el('label', { class: 'form__label', for: 'cms-cover', text: 'cover (картинка)' }),
-      el('input', { class: 'form__input', id: 'cms-cover', type: 'file', accept: 'image/*' })
-    ]);
     const contentArea = el('div', { class: 'form__group' }, [
       el('label', { class: 'form__label', for: 'cms-content', text: 'content (Markdown)' }),
-      el('textarea', { class: 'form__input', id: 'cms-content', rows: '12', text: existing ? existing.content || '' : '' })
+      el('textarea', { class: 'form__input', id: 'cms-content', rows: '16', text: existing ? existing.content || '' : '' })
     ]);
 
+    const main = el('div', { class: 'cms-main' }, [title, slug, excerpt, contentArea]);
+
+    /* --- sidebar --- */
+    const date = field('date', 'cms-date', 'text', existing ? existing.date : new Date().toISOString());
+    const author = field('author', 'cms-author', 'text', existing ? existing.author : (auth.login || ''));
     const submit = el('button', {
       class: 'button button--primary',
       type: 'submit',
       text: isEdit ? 'Сохранить' : 'Опубликовать'
     });
+    const cancel = el('a', {
+      class: 'button button--secondary cms-cancel',
+      href: 'cms.html',
+      text: 'Отмена'
+    });
 
-    form.appendChild(title);
-    form.appendChild(slug);
-    form.appendChild(date);
-    form.appendChild(excerpt);
-    form.appendChild(tags);
-    form.appendChild(author);
-    form.appendChild(cover);
-    form.appendChild(contentArea);
-    form.appendChild(el('div', { class: 'form__group form__group--submit' }, [submit]));
+    const publish = el('div', { class: 'cms-publish' }, [
+      el('div', { class: 'cms-field-label', text: 'Публикация' }),
+      date, author, submit, cancel
+    ]);
+
+    const tags = field('tags (через запятую)', 'cms-tags', 'text', existing ? (existing.tags || []).join(', ') : '');
+    const cover = el('div', { class: 'form__group' }, [
+      el('label', { class: 'form__label', for: 'cms-cover', text: 'cover (картинка)' }),
+      el('input', { class: 'form__input', id: 'cms-cover', type: 'file', accept: 'image/*' })
+    ]);
+
+    const sidebar = el('div', { class: 'cms-sidebar' }, [publish, tags, cover]);
+
+    const layout = el('div', { class: 'cms-layout' }, [main, sidebar]);
+    form.appendChild(layout);
 
     if (!isEdit) {
       const titleInput = form.querySelector('#cms-title');
@@ -381,12 +391,29 @@
       ]);
     }
 
+    /* --- main --- */
     const title = field('title', 'cms-title', 'text', existing ? existing.title : '');
     const slug = field('slug', 'cms-slug', 'text', existing ? existing.slug : '', 'auto');
-    const date = field('date', 'cms-date', 'text', existing ? existing.date : new Date().toISOString());
     const excerpt = field('excerpt', 'cms-excerpt', 'text', existing ? existing.excerpt : '');
-    const labels = field('labels (через запятую)', 'cms-labels', 'text', existing ? (existing.labels || []).join(', ') : '');
+    const contentArea = el('div', { class: 'form__group' }, [
+      el('label', { class: 'form__label', for: 'cms-content', text: 'content (Markdown)' }),
+      el('textarea', { class: 'form__input', id: 'cms-content', rows: '16', text: existing ? existing.content || '' : '' })
+    ]);
+
+    const main = el('div', { class: 'cms-main' }, [title, slug, excerpt, contentArea]);
+
+    /* --- sidebar --- */
+    const date = field('date', 'cms-date', 'text', existing ? existing.date : new Date().toISOString());
     const author = field('author', 'cms-author', 'text', existing ? existing.author : (auth.login || ''));
+    const submit = el('button', { class: 'button button--primary', type: 'submit', text: isEdit ? 'Сохранить' : 'Опубликовать' });
+    const cancel = el('a', { class: 'button button--secondary cms-cancel', href: 'cms.html', text: 'Отмена' });
+
+    const publish = el('div', { class: 'cms-publish' }, [
+      el('div', { class: 'cms-field-label', text: 'Публикация' }),
+      date, author, submit, cancel
+    ]);
+
+    const labels = field('labels (через запятую)', 'cms-labels', 'text', existing ? (existing.labels || []).join(', ') : '');
     const repoUrl = field('links.repo', 'cms-repo', 'text', existing ? (existing.links && existing.links.repo) || '' : '');
     const demoUrl = field('links.demo', 'cms-demo', 'text', existing ? (existing.links && existing.links.demo) || '' : '');
     const websiteUrl = field('links.website', 'cms-website', 'text', existing ? (existing.links && existing.links.website) || '' : '');
@@ -394,15 +421,11 @@
       el('label', { class: 'form__label', for: 'cms-cover', text: 'cover (картинка)' }),
       el('input', { class: 'form__input', id: 'cms-cover', type: 'file', accept: 'image/*' })
     ]);
-    const contentArea = el('div', { class: 'form__group' }, [
-      el('label', { class: 'form__label', for: 'cms-content', text: 'content (Markdown)' }),
-      el('textarea', { class: 'form__input', id: 'cms-content', rows: '12', text: existing ? existing.content || '' : '' })
-    ]);
 
-    const submit = el('button', { class: 'button button--primary', type: 'submit', text: isEdit ? 'Сохранить' : 'Опубликовать' });
+    const sidebar = el('div', { class: 'cms-sidebar' }, [publish, labels, repoUrl, demoUrl, websiteUrl, cover]);
 
-    [title, slug, date, excerpt, labels, author, repoUrl, demoUrl, websiteUrl, cover, contentArea].forEach(function (n) { form.appendChild(n); });
-    form.appendChild(el('div', { class: 'form__group form__group--submit' }, [submit]));
+    const layout = el('div', { class: 'cms-layout' }, [main, sidebar]);
+    form.appendChild(layout);
 
     if (!isEdit) {
       const titleInput = form.querySelector('#cms-title');
