@@ -545,7 +545,7 @@ document.addEventListener("DOMContentLoaded", function() {
     controlsContainer: "#customize-controls"
   });
 
-  /* About */
+  /* About 
   initSlider(".about-slider", {
     items: 1,
     gutter: 0,
@@ -557,7 +557,7 @@ document.addEventListener("DOMContentLoaded", function() {
     autoplayButtonOutput: false,
     responsive: false
   });
-
+  */
 
   /* =======================
   // Scroll Top Button

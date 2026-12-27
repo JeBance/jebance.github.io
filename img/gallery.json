@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "photos": [
+    {
+      "src": "img/photo-001.webp",
+      "alt": "Москва",
+      "caption": "от Москвы",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "src": "img/photo-002.webp",
+      "alt": "ТРЭКОЛ",
+      "caption": "до крайнего Севера",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "src": "img/photo-003.webp",
+      "alt": "Огромные цветы",
+      "caption": "наслаждаюсь жизнью во всех её проявлениях",
+      "width": 1600,
+      "height": 900
+    }
+  ]
+}
