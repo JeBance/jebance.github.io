@@ -91,7 +91,6 @@
     }
   }
 
-  /* ---------- init ---------- */
   function init() {
     if (!window.AlphaGallery) return;
 
@@ -99,6 +98,10 @@
       renderSlider(photos);
       renderGallery(photos);
       initSlider();
+
+      if (window.AlphaZoom && typeof window.AlphaZoom.bind === 'function') {
+        window.AlphaZoom.bind();
+      }
     }).catch(function (err) {
       console.error('[gallery-render]', err);
     });

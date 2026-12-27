@@ -466,10 +466,13 @@ document.addEventListener("DOMContentLoaded", function() {
 
 
   /* =======================
-  // Zoom Image
+  // Zoom Image (глобальная функция)
   ======================= */
-  if (imagesOverlay) {
-    const images = document.querySelectorAll('.post__content img, .page__content img, .project-content img, .gallery__image img');
+  function bindImageZoom() {
+    if (!imagesOverlay) return;
+    const images = document.querySelectorAll(
+      '.post__content img, .page__content img, .project-content img, .gallery__image img, .about-slider__item img'
+    );
 
     const clearOverlay = () => {
       imagesOverlay.classList.remove('active');
@@ -490,6 +493,9 @@ document.addEventListener("DOMContentLoaded", function() {
     };
 
     images.forEach(image => {
+      if (image.dataset.zoomBound) return;
+      image.dataset.zoomBound = '1';
+
       image.addEventListener('click', () => {
         const galleryImage = image.closest('.gallery__image');
         const description = galleryImage?.querySelector('.gallery__image__caption')?.textContent || '';
@@ -504,8 +510,11 @@ document.addEventListener("DOMContentLoaded", function() {
       });
     });
 
-    imagesOverlay.addEventListener('click', clearOverlay);
+    imagesOverlay.addEventListener('click', clearOverlay, { once: true });
   }
+
+  bindImageZoom();
+  window.AlphaZoom = { bind: bindImageZoom };
 
 
   /* =======================
