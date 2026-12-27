@@ -19,6 +19,7 @@
         else if (k === 'text') node.textContent = attrs[k];
         else if (k === 'html') node.innerHTML = attrs[k];
         else if (k === 'dataset') Object.assign(node.dataset, attrs[k]);
+        else if (k === 'onclick') node.onclick = attrs[k];
         else node.setAttribute(k, attrs[k]);
       });
     }
