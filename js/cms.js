@@ -1,6 +1,8 @@
 /* =====================================================
    CMS: логин (contact.html) + создание/редактирование
    постов и проектов через GitHub Contents API.
+   Запись — последовательная (один PUT за другим),
+   при 409 (stale SHA) — повтор с перечитыванием.
    ===================================================== */
 (function () {
   'use strict';
@@ -84,7 +86,11 @@
       .catch(function () { return null; });
   }
 
-  function putFile(auth, path, content, message) {
+  /**
+   * PUT файла (текст). Последовательно + повтор при 409 (stale SHA).
+   */
+  function putFile(auth, path, content, message, attempt) {
+    attempt = attempt || 1;
     return getFile(auth, path).then(function (existing) {
       const body = {
         message: message || ('update ' + path),
@@ -92,12 +98,38 @@
         branch: BRANCH
       };
       if (existing && existing.sha) body.sha = existing.sha;
-      return api(auth, 'PUT', '/repos/' + auth.owner + '/' + auth.repo + '/contents/' + encodeURIComponent(path), body);
+      return api(auth, 'PUT', '/repos/' + auth.owner + '/' + auth.repo + '/contents/' + encodeURIComponent(path), body)
+        .catch(function (err) {
+          if (attempt < 3 && /409/.test(err.message)) {
+            return new Promise(function (r) { setTimeout(r, 400 * attempt); })
+              .then(function () { return putFile(auth, path, content, message, attempt + 1); });
+          }
+          throw err;
+        });
     });
   }
 
   function putJson(auth, path, obj, message) {
     return putFile(auth, path, JSON.stringify(obj, null, 2), message || ('update ' + path));
+  }
+
+  /**
+   * PUT файла (base64). Последовательно + повтор при 409.
+   */
+  function putFileRaw(auth, path, base64data, message, attempt) {
+    attempt = attempt || 1;
+    return getFile(auth, path).then(function (existing) {
+      const body = { message: message || ('update ' + path), content: base64data, branch: BRANCH };
+      if (existing && existing.sha) body.sha = existing.sha;
+      return api(auth, 'PUT', '/repos/' + auth.owner + '/' + auth.repo + '/contents/' + encodeURIComponent(path), body)
+        .catch(function (err) {
+          if (attempt < 3 && /409/.test(err.message)) {
+            return new Promise(function (r) { setTimeout(r, 400 * attempt); })
+              .then(function () { return putFileRaw(auth, path, base64data, message, attempt + 1); });
+          }
+          throw err;
+        });
+    });
   }
 
   /* =====================================================
@@ -111,9 +143,8 @@
     const auth = getAuth();
 
     if (auth && auth.token) {
-      // Уже вошли — показать кнопку перехода
       form.innerHTML = '';
-      form.appendChild(el('p', { text: 'Вы уже вошли как ' + (auth.owner || '') + '.' }));
+      form.appendChild(el('p', { text: 'Вы уже вошли как ' + (auth.login || auth.owner || '') + '.' }));
       form.appendChild(el('div', { class: 'form__group form__group--submit' }, [
         el('a', { class: 'button button--primary', href: 'cms.html', text: 'Перейти в CMS' })
       ]));
@@ -149,7 +180,7 @@
       const auth = { owner: owner, repo: repo, token: token, login: owner };
 
       api(auth, 'GET', '/repos/' + owner + '/' + repo)
-        .then(function (repoData) {
+        .then(function () {
           return api(auth, 'GET', '/user').then(function (user) {
             auth.login = user.login || owner;
             setAuth(auth);
@@ -184,7 +215,6 @@
   function renderCms(root, auth) {
     root.innerHTML = '';
 
-    /* --- панель --- */
     const panel = el('div', { class: 'cms-panel' }, [
       el('div', { class: 'cms-header' }, [
         el('h1', { class: 'cms-title', text: 'CMS' }),
@@ -282,7 +312,6 @@
     form.appendChild(contentArea);
     form.appendChild(el('div', { class: 'form__group form__group--submit' }, [submit]));
 
-    /* автогенерация slug */
     if (!isEdit) {
       const titleInput = form.querySelector('#cms-title');
       const slugInput = form.querySelector('#cms-slug');
@@ -321,17 +350,14 @@
       const coverPath = post.cover.src;
       const monthFile = 'posts/posts_' + post.date.slice(0, 7) + '.json';
 
-      const tasks = [
-        putFile(auth, mdPath, md, 'cms: create post ' + slugVal)
-      ];
-
-      if (coverFile) {
-        tasks.push(fileToBase64(coverFile).then(function (b64data) {
-          return putFileRaw(auth, coverPath, b64data, 'cms: cover ' + slugVal);
-        }));
-      }
-
-      Promise.all(tasks)
+      // Последовательная запись: .md → картинка → JSON → index
+      putFile(auth, mdPath, md, 'cms: create post ' + slugVal)
+        .then(function () {
+          if (!coverFile) return null;
+          return fileToBase64(coverFile).then(function (b64data) {
+            return putFileRaw(auth, coverPath, b64data, 'cms: cover ' + slugVal);
+          });
+        })
         .then(function () { return upsertPostJson(auth, monthFile, post); })
         .then(function () { return ensureIndex(auth, 'posts/index.json', monthFile); })
         .then(function () {
@@ -425,14 +451,13 @@
       const coverPath = project.cover.src;
       const yearFile = 'projects/projects_' + project.date.slice(0, 4) + '.json';
 
-      const tasks = [putFile(auth, mdPath, md, 'cms: create project ' + slugVal)];
-      if (coverFile) {
-        tasks.push(fileToBase64(coverFile).then(function (b64data) {
-          return putFileRaw(auth, coverPath, b64data, 'cms: cover ' + slugVal);
-        }));
-      }
-
-      Promise.all(tasks)
+      putFile(auth, mdPath, md, 'cms: create project ' + slugVal)
+        .then(function () {
+          if (!coverFile) return null;
+          return fileToBase64(coverFile).then(function (b64data) {
+            return putFileRaw(auth, coverPath, b64data, 'cms: cover ' + slugVal);
+          });
+        })
         .then(function () { return upsertProjectJson(auth, yearFile, project); })
         .then(function () { return ensureIndex(auth, 'projects/index.json', yearFile); })
         .then(function () {
@@ -472,7 +497,6 @@
 
         const section = el('div', { class: 'cms-edit' });
 
-        /* посты */
         section.appendChild(el('h2', { text: 'Посты' }));
         posts.forEach(function (p) {
           section.appendChild(el('div', { class: 'cms-edit-item' }, [
@@ -492,7 +516,6 @@
           ]));
         });
 
-        /* проекты */
         section.appendChild(el('h2', { text: 'Проекты' }));
         projects.forEach(function (p) {
           section.appendChild(el('div', { class: 'cms-edit-item' }, [
@@ -598,14 +621,6 @@
       reader.onload = function () { resolve(reader.result.split(',')[1]); };
       reader.onerror = reject;
       reader.readAsDataURL(file);
-    });
-  }
-
-  function putFileRaw(auth, path, base64data, message) {
-    return getFile(auth, path).then(function (existing) {
-      const body = { message: message || ('update ' + path), content: base64data, branch: BRANCH };
-      if (existing && existing.sha) body.sha = existing.sha;
-      return api(auth, 'PUT', '/repos/' + auth.owner + '/' + auth.repo + '/contents/' + encodeURIComponent(path), body);
     });
   }
 
