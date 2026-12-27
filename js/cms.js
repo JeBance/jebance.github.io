@@ -164,6 +164,38 @@
     return wrap;
   }
 
+  /* ---------- предпросмотр ---------- */
+  function openPreview(form, type, existing) {
+    const slugVal = form.querySelector('#cms-slug').value.trim() || slugify(form.querySelector('#cms-title').value);
+    const md = form.querySelector('#cms-content').value;
+    const coverInput = form.querySelector('#cms-cover');
+    const coverFile = coverInput && coverInput.files[0];
+
+    const coverSrc = coverFile
+      ? URL.createObjectURL(coverFile)
+      : (existing && existing.cover ? existing.cover.src : '');
+
+    const tagsEl = form.querySelector('#cms-tags');
+    const labelsEl = form.querySelector('#cms-labels');
+
+    const data = {
+      type: type,
+      title: form.querySelector('#cms-title').value.trim(),
+      slug: slugVal,
+      date: form.querySelector('#cms-date').value.trim(),
+      excerpt: form.querySelector('#cms-excerpt').value.trim(),
+      author: form.querySelector('#cms-author').value.trim() || (window.ALPHA && window.ALPHA.author) || '',
+      readingTime: readingTime(md),
+      cover: { src: coverSrc, alt: form.querySelector('#cms-title').value.trim() },
+      content: md,
+      tags: tagsEl ? tagsEl.value.split(',').map(function (s) { return s.trim().toLowerCase(); }).filter(Boolean) : [],
+      labels: labelsEl ? labelsEl.value.split(',').map(function (s) { return s.trim().toLowerCase(); }).filter(Boolean) : []
+    };
+
+    try { localStorage.setItem('alpha-preview', JSON.stringify(data)); } catch (e) {}
+    window.open('preview.html', '_blank');
+  }
+
   /* =====================================================
      LOGIN (admin.html)
      ===================================================== */
@@ -331,6 +363,12 @@
       type: 'submit',
       text: isEdit ? 'Сохранить' : 'Опубликовать'
     });
+    const previewBtn = el('button', {
+      class: 'button button--secondary cms-preview-btn',
+      type: 'button',
+      text: 'Предпросмотр',
+      onclick: function () { openPreview(form, 'post', existing); }
+    });
     const cancel = el('a', {
       class: 'button button--secondary cms-cancel',
       href: 'cms.html',
@@ -339,7 +377,7 @@
 
     const publish = el('div', { class: 'cms-publish' }, [
       el('div', { class: 'cms-field-label', text: 'Публикация' }),
-      date, author, submit, cancel
+      date, author, submit, previewBtn, cancel
     ]);
 
     const tags = field('tags (через запятую)', 'cms-tags', 'text', existing ? (existing.tags || []).join(', ') : '');
@@ -443,11 +481,17 @@
     const date = field('date', 'cms-date', 'text', existing ? existing.date : new Date().toISOString());
     const author = field('author', 'cms-author', 'text', existing ? existing.author : (auth.login || ''));
     const submit = el('button', { class: 'button button--primary', type: 'submit', text: isEdit ? 'Сохранить' : 'Опубликовать' });
+    const previewBtn = el('button', {
+      class: 'button button--secondary cms-preview-btn',
+      type: 'button',
+      text: 'Предпросмотр',
+      onclick: function () { openPreview(form, 'project', existing); }
+    });
     const cancel = el('a', { class: 'button button--secondary cms-cancel', href: 'cms.html', text: 'Отмена' });
 
     const publish = el('div', { class: 'cms-publish' }, [
       el('div', { class: 'cms-field-label', text: 'Публикация' }),
-      date, author, submit, cancel
+      date, author, submit, previewBtn, cancel
     ]);
 
     const labels = field('labels (через запятую)', 'cms-labels', 'text', existing ? (existing.labels || []).join(', ') : '');
