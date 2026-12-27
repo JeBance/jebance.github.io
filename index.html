@@ -14,24 +14,7 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Syne:wght@400..800&display=swap" rel="stylesheet">
 
   <!-- Theme init (before CSS to avoid FOUC) -->
-  <script>
-    (function () {
-      var VALID = ['matrix', 'dracula', 'nord', 'gruvbox', 'mono'];
-      var DEFAULT = 'dracula';
-      var SWITCHER_OFF = false;
-      var theme = DEFAULT;
-
-      if (!SWITCHER_OFF) {
-        try {
-          var saved = localStorage.getItem('alpha-theme');
-          if (saved && VALID.indexOf(saved) !== -1) theme = saved;
-        } catch (e) {}
-      }
-
-      document.documentElement.setAttribute('data-theme', theme);
-    })();
-  </script>
-
+  <script src="js/theme-init.js"></script>
   <script src="js/alpha-config.js"></script>
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -330,100 +313,122 @@
 </div>
 <!-- end projects-section -->
 
-<!-- begin testimonials -->
-<section class="section testimonials-section">
+<!-- begin repos-section -->
+<section class="section repos-section" id="repos">
   <div class="container">
 
     <div class="section__header">
       <div class="section__info">
-        <span class="section__tagline">clients/</span>
-        <h2 class="section__title">What people <br> <span>say.</span></h2>
+        <span class="section__tagline">git clone</span>
+        <h2 class="section__title">Мои <br> <span>репозитории.</span></h2>
       </div>
-      <ul class="controls list-reset" id="customize-controls" aria-label="Slider Navigation" tabindex="0">
-        <li class="prev" data-controls="prev" aria-controls="customize" tabindex="-1">
+      <ul class="controls list-reset" id="customize-controls" aria-label="Навигация" tabindex="0">
+        <li class="prev" data-controls="prev" aria-controls="repos" tabindex="-1">
           <i class="fa-solid fa-chevron-left"></i>
         </li>
-        <li class="next" data-controls="next" aria-controls="customize" tabindex="-1">
+        <li class="next" data-controls="next" aria-controls="repos" tabindex="-1">
           <i class="fa-solid fa-chevron-right"></i>
         </li>
       </ul>
     </div>
 
-    <div class="testimonials__slider my-slider">
+    <div class="repos__slider my-slider">
 
-        <div class="testimonial-item">
-          <div class="testimonial-content">
-            <p class="client-text">JeBance shipped a CLI tool for us in two weeks that replaced an entire internal service we'd been maintaining for years. I wish more engineers built like this.</p>
-            <div class="client-meta">
-              <div class="image-container">
-                <img class="client-avatar" src="img/client-1.jpg" alt="Marcus Klein" loading="lazy">
-              </div>
-              <div class="client-info">
-                <h3 class="client-name">
-                  <a href="https://twitter.com/" target="_blank" rel="noopener">Marcus Klein</a>
-                </h3>
-                <p class="client-designation">CTO @ Zeroth Systems</p>
-              </div>
-            </div>
+      <div class="repo-item">
+        <div class="repo-content">
+          <div class="repo-head">
+            <i class="fa-brands fa-github repo-icon"></i>
+            <a class="repo-name" href="https://github.com/JeBance/AI-journalist" target="_blank" rel="noopener">AI-journalist</a>
           </div>
+          <p class="repo-text">Автоматический AI-журналист: находит IT-новости, пишет статьи, публикует их в Telegram-канал и на Telegra.ph, а архив выкладывает на GitHub Pages.</p>
         </div>
+      </div>
 
-        <div class="testimonial-item">
-          <div class="testimonial-content">
-            <p class="client-text">Been following the blog for two years. The post on Rust lifetimes is the only explanation that actually made them click for me. Please never stop writing.</p>
-            <div class="client-meta">
-              <div class="image-container">
-                <img class="client-avatar" src="img/client-2.jpg" alt="Sofia Reyes" loading="lazy">
-              </div>
-              <div class="client-info">
-                <h3 class="client-name">
-                  <a href="https://facebook.com/" target="_blank" rel="noopener">Sofia Reyes</a>
-                </h3>
-                <p class="client-designation">Staff Engineer @ Palantir</p>
-              </div>
-            </div>
+      <div class="repo-item">
+        <div class="repo-content">
+          <div class="repo-head">
+            <i class="fa-brands fa-github repo-icon"></i>
+            <a class="repo-name" href="https://github.com/JeBance/youtube-downloader-bot" target="_blank" rel="noopener">youtube-downloader-bot</a>
           </div>
+          <p class="repo-text">Telegram-бот для загрузки видео из YouTube: поиск по ключевым словам, выбор качества (до 4K), аудио в MP3 и умное кэширование.</p>
         </div>
+      </div>
 
-        <div class="testimonial-item">
-          <div class="testimonial-content">
-            <p class="client-text">The open source tools JeBance builds are exactly what the community needs — no bloat, no framework sprawl, just programs that do one thing and do it really well.</p>
-            <div class="client-meta">
-              <div class="image-container">
-                <img class="client-avatar" src="img/client-3.jpg" alt="Tom Nakamura" loading="lazy">
-              </div>
-              <div class="client-info">
-                <h3 class="client-name">
-                  <a href="https://twitter.com/" target="_blank" rel="noopener">Tom Nakamura</a>
-                </h3>
-                <p class="client-designation">FOSS Contributor / Arch Linux</p>
-              </div>
-            </div>
+      <div class="repo-item">
+        <div class="repo-content">
+          <div class="repo-head">
+            <i class="fa-brands fa-github repo-icon"></i>
+            <a class="repo-name" href="https://github.com/JeBance/UniSignal" target="_blank" rel="noopener">UniSignal</a>
           </div>
+          <p class="repo-text">Универсальный сигнальный сервер: приём и рассылка уведомлений по разным каналам.</p>
         </div>
+      </div>
 
-        <div class="testimonial-item">
-          <div class="testimonial-content">
-            <p class="client-text">I bookmarked the site after the first visit. The mix of deep technical content, personal thoughts, and clean design is exactly what I've been looking for.</p>
-            <div class="client-meta">
-              <div class="image-container">
-                <img class="client-avatar" src="img/client-4.jpg" alt="Ethan Brooks" loading="lazy">
-              </div>
-              <div class="client-info">
-                <h3 class="client-name">
-                  <a href="https://facebook.com/" target="_blank" rel="noopener">Ethan Brooks</a>
-                </h3>
-                <p class="client-designation">Open Source Maintainer</p>
-              </div>
-            </div>
+      <div class="repo-item">
+        <div class="repo-content">
+          <div class="repo-head">
+            <i class="fa-brands fa-github repo-icon"></i>
+            <a class="repo-name" href="https://github.com/JeBance/telegrab" target="_blank" rel="noopener">telegrab</a>
           </div>
+          <p class="repo-text">UserBot-архиватор сообщений Telegram: сохраняет переписку в локальную базу, даёт REST API, WebSocket и веб-интерфейс.</p>
         </div>
+      </div>
+
+      <div class="repo-item">
+        <div class="repo-content">
+          <div class="repo-head">
+            <i class="fa-brands fa-github repo-icon"></i>
+            <a class="repo-name" href="https://github.com/JeBance/family-tree" target="_blank" rel="noopener">family-tree</a>
+          </div>
+          <p class="repo-text">PWA для построения генеалогического древа: drag &amp; drop на холсте, профили с фото, связи и офлайн-работа в браузере.</p>
+        </div>
+      </div>
+
+      <div class="repo-item">
+        <div class="repo-content">
+          <div class="repo-head">
+            <i class="fa-brands fa-github repo-icon"></i>
+            <a class="repo-name" href="https://github.com/JeBance/paymepls" target="_blank" rel="noopener">paymepls</a>
+          </div>
+          <p class="repo-text">Небольшой сервис приёма платежей: быстрое подключение и минимальные зависимости.</p>
+        </div>
+      </div>
+
+      <div class="repo-item">
+        <div class="repo-content">
+          <div class="repo-head">
+            <i class="fa-brands fa-github repo-icon"></i>
+            <a class="repo-name" href="https://github.com/JeBance/qrcodeScanner" target="_blank" rel="noopener">qrcodeScanner</a>
+          </div>
+          <p class="repo-text">Сканер QR-кодов: быстрое распознавание и простой интерфейс.</p>
+        </div>
+      </div>
+
+      <div class="repo-item">
+        <div class="repo-content">
+          <div class="repo-head">
+            <i class="fa-brands fa-github repo-icon"></i>
+            <a class="repo-name" href="https://github.com/JeBance/StopAdwarePWA" target="_blank" rel="noopener">StopAdwarePWA</a>
+          </div>
+          <p class="repo-text">PWA-инструмент для борьбы с навязчивым ПО: работает офлайн, без установки.</p>
+        </div>
+      </div>
+
+      <div class="repo-item">
+        <div class="repo-content">
+          <div class="repo-head">
+            <i class="fa-brands fa-github repo-icon"></i>
+            <a class="repo-name" href="https://github.com/JeBance/stirlits" target="_blank" rel="noopener">stirlits</a>
+          </div>
+          <p class="repo-text">Экспериментальный проект: небольшие утилиты и наработки.</p>
+        </div>
+      </div>
 
     </div>
 
   </div>
 </section>
-<!-- end testimonials -->
+<!-- end repos-section -->
 
 <!-- begin posts-section -->
 <div class="container">
@@ -523,7 +528,7 @@
           <div class="footer-nav__left">
             <h3 class="footer__title">Навигация</h3>
             <div class="footer-nav__list">
-              <a class="footer-nav__link" href="index.html">Главая</a>
+              <a class="footer-nav__link" href="index.html">Главная</a>
               <a class="footer-nav__link" href="projects.html">Проекты</a>
               <a class="footer-nav__link" href="posts.html">Записи</a>
               <a class="footer-nav__link" href="contact.html">Контакты</a>
