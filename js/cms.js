@@ -1,5 +1,5 @@
 /* =====================================================
-   CMS: логин (contact.html) + создание/редактирование
+   CMS: логин (admin.html) + создание/редактирование
    постов и проектов через GitHub Contents API.
    repo захардкожен — jebance.github.io.
    ===================================================== */
@@ -127,7 +127,7 @@
   }
 
   /* =====================================================
-     LOGIN (contact.html)
+     LOGIN (admin.html)
      ===================================================== */
   function initLogin() {
     const form = document.getElementById('cmsLoginForm');
@@ -198,7 +198,7 @@
 
     const auth = getAuth();
     if (!auth || !auth.token) {
-      location.href = 'contact.html';
+      location.href = 'admin.html';
       return;
     }
 
@@ -217,7 +217,7 @@
             class: 'button button--secondary button--small',
             type: 'button',
             text: 'Выйти',
-            onclick: function () { clearAuth(); location.href = 'contact.html'; }
+            onclick: function () { clearAuth(); location.href = 'admin.html'; }
           })
         ])
       ])
@@ -624,7 +624,7 @@
 
   /* ---------- init ---------- */
   function init() {
-    if (document.body.dataset.page === 'contact') initLogin();
+    if (document.body.dataset.page === 'admin') initLogin();
     if (document.body.dataset.page === 'cms') initCms();
   }
 
