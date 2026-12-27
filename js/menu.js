@@ -120,7 +120,11 @@
 
   /* ---------- мобильное меню ---------- */
   function buildNavOverlay() {
-    const allItems = NAV.concat(DROPDOWN);
+    // Админка — в самом конце списка
+    const allItems = NAV.filter(function (n) { return n.page !== 'contact'; })
+      .concat(DROPDOWN)
+      .concat(NAV.filter(function (n) { return n.page === 'contact'; }));
+
     const items = allItems.map(function (n, i) {
       const active = isActive(n.page);
       return el('li', { class: 'mobile-nav__item' + (active ? ' mobile-nav__item--active' : '') }, [
@@ -169,7 +173,7 @@
       ['index.html', 'Главная'],
       ['projects.html', 'Проекты'],
       ['posts.html', 'Записи'],
-      ['admin.html', 'Контакты']
+      ['admin.html', 'Админка']
     ].map(function (l) {
       return el('a', { class: 'footer-nav__link', href: l[0], text: l[1] });
     });
@@ -238,6 +242,49 @@
     ]);
   }
 
+  /* ---------- recent posts в футере ---------- */
+  function renderRecent(box, posts) {
+    box.innerHTML = '';
+    posts.forEach(function (p) {
+      box.appendChild(el('li', { class: 'footer-recent__item' }, [
+        el('h3', { class: 'footer-recent__title' }, [
+          el('a', {
+            class: 'footer-recent__link',
+            href: 'post.html?slug=' + encodeURIComponent(p.slug),
+            text: p.title
+          })
+        ])
+      ]));
+    });
+  }
+
+  function fillRecentPosts() {
+    const box = document.getElementById('footerRecentPosts');
+    if (!box) return;
+
+    if (window.AlphaPosts) {
+      window.AlphaPosts.loadPosts()
+        .then(function (posts) { renderRecent(box, posts.slice(0, 3)); })
+        .catch(function () {});
+      return;
+    }
+
+    // fallback: читаем index.json + месячные файлы напрямую
+    fetch('posts/index.json', { cache: 'no-cache' })
+      .then(function (r) { return r.ok ? r.json() : { files: [] }; })
+      .then(function (index) {
+        return Promise.all((index.files || []).map(function (f) {
+          return fetch(f, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : { posts: [] }; });
+        }));
+      })
+      .then(function (months) {
+        const posts = [].concat.apply([], months.map(function (m) { return m.posts || []; }));
+        posts.sort(function (a, b) { return new Date(b.date) - new Date(a.date); });
+        renderRecent(box, posts.slice(0, 3));
+      })
+      .catch(function () {});
+  }
+
   /* ---------- init ---------- */
   function init() {
     const headerBox = document.getElementById('siteHeader');
@@ -264,6 +311,8 @@
       d.classList.toggle('theme-dot--active', active);
       d.setAttribute('aria-pressed', String(active));
     });
+
+    fillRecentPosts();
   }
 
   init();
