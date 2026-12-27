@@ -17063,3 +17063,13 @@ img.lazy.lazy--loaded {
     align-items: stretch;
   }
 }
+
+.cms-cover-preview {
+  display: none;
+  width: 100%;
+  max-height: 180px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  margin-bottom: 10px;
+}

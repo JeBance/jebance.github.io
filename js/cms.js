@@ -127,6 +127,43 @@
     });
   }
 
+  /* ---------- cover field с превью ---------- */
+  function buildCoverField(existing) {
+    const currentCover = existing && existing.cover ? existing.cover.src : '';
+    const preview = el('img', {
+      class: 'cms-cover-preview',
+      src: currentCover || '',
+      alt: '',
+      style: currentCover ? 'display:block;' : 'display:none;'
+    });
+
+    const input = el('input', {
+      class: 'form__input',
+      id: 'cms-cover',
+      type: 'file',
+      accept: 'image/*'
+    });
+
+    input.addEventListener('change', function () {
+      const file = this.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        preview.src = e.target.result;
+        preview.style.display = 'block';
+      };
+      reader.readAsDataURL(file);
+    });
+
+    const wrap = el('div', { class: 'form__group' }, [
+      el('label', { class: 'form__label', for: 'cms-cover', text: 'cover (картинка)' }),
+      preview,
+      input
+    ]);
+
+    return wrap;
+  }
+
   /* =====================================================
      LOGIN (admin.html)
      ===================================================== */
@@ -306,14 +343,7 @@
     ]);
 
     const tags = field('tags (через запятую)', 'cms-tags', 'text', existing ? (existing.tags || []).join(', ') : '');
-    const currentCover = existing && existing.cover ? existing.cover.src : '';
-    const cover = el('div', { class: 'form__group' }, [
-      el('label', { class: 'form__label', for: 'cms-cover', text: 'cover (картинка)' }),
-      currentCover
-        ? el('p', { class: 'cms-cover-current', style: 'margin:0 0 6px;font-size:11px;color:var(--color-text-dim);', text: currentCover })
-        : null,
-      el('input', { class: 'form__input', id: 'cms-cover', type: 'file', accept: 'image/*' })
-    ]);
+    const cover = buildCoverField(existing);
 
     const sidebar = el('div', { class: 'cms-sidebar' }, [publish, tags, cover]);
 
@@ -424,14 +454,7 @@
     const repoUrl = field('links.repo', 'cms-repo', 'text', existing ? (existing.links && existing.links.repo) || '' : '');
     const demoUrl = field('links.demo', 'cms-demo', 'text', existing ? (existing.links && existing.links.demo) || '' : '');
     const websiteUrl = field('links.website', 'cms-website', 'text', existing ? (existing.links && existing.links.website) || '' : '');
-    const currentCover = existing && existing.cover ? existing.cover.src : '';
-    const cover = el('div', { class: 'form__group' }, [
-      el('label', { class: 'form__label', for: 'cms-cover', text: 'cover (картинка)' }),
-      currentCover
-        ? el('p', { class: 'cms-cover-current', style: 'margin:0 0 6px;font-size:11px;color:var(--color-text-dim);', text: currentCover })
-        : null,
-      el('input', { class: 'form__input', id: 'cms-cover', type: 'file', accept: 'image/*' })
-    ]);
+    const cover = buildCoverField(existing);
 
     const sidebar = el('div', { class: 'cms-sidebar' }, [publish, labels, repoUrl, demoUrl, websiteUrl, cover]);
 
