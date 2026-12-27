@@ -16864,7 +16864,25 @@ img.lazy.lazy--loaded {
 .tags-page__index-name,
 .posts-page__title,
 .projects-page__title,
-.hero-page__title {
+.hero-page__title,
+.page__content h1,
+.page__content h2,
+.page__content h3,
+.page__content h4,
+.page__content h5,
+.page__content h6,
+.post__content h1,
+.post__content h2,
+.post__content h3,
+.post__content h4,
+.post__content h5,
+.post__content h6,
+.project-content h1,
+.project-content h2,
+.project-content h3,
+.project-content h4,
+.project-content h5,
+.project-content h6 {
   font-family: var(--font-display-ru);
   font-weight: 400;
 }
