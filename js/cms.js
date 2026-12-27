@@ -1,14 +1,14 @@
 /* =====================================================
    CMS: логин (contact.html) + создание/редактирование
    постов и проектов через GitHub Contents API.
-   Запись — последовательная (один PUT за другим),
-   при 409 (stale SHA) — повтор с перечитыванием.
+   repo захардкожен — jebance.github.io.
    ===================================================== */
 (function () {
   'use strict';
 
   const STORAGE_KEY = 'alpha-cms';
   const BRANCH = 'gh-pages';
+  const REPO = 'jebance.github.io';
 
   /* ---------- helpers ---------- */
   function el(tag, attrs, children) {
@@ -86,9 +86,6 @@
       .catch(function () { return null; });
   }
 
-  /**
-   * PUT файла (текст). Последовательно + повтор при 409 (stale SHA).
-   */
   function putFile(auth, path, content, message, attempt) {
     attempt = attempt || 1;
     return getFile(auth, path).then(function (existing) {
@@ -113,9 +110,6 @@
     return putFile(auth, path, JSON.stringify(obj, null, 2), message || ('update ' + path));
   }
 
-  /**
-   * PUT файла (base64). Последовательно + повтор при 409.
-   */
   function putFileRaw(auth, path, base64data, message, attempt) {
     attempt = attempt || 1;
     return getFile(auth, path).then(function (existing) {
@@ -164,10 +158,9 @@
       errBox.style.display = 'none';
 
       const owner = form.owner.value.trim();
-      const repo = form.repo.value.trim();
       const token = form.token.value.trim();
 
-      if (!owner || !repo || !token) {
+      if (!owner || !token) {
         errBox.textContent = 'Заполните все поля.';
         errBox.style.display = 'block';
         return;
@@ -177,9 +170,9 @@
       btn.disabled = true;
       btn.textContent = 'Проверка…';
 
-      const auth = { owner: owner, repo: repo, token: token, login: owner };
+      const auth = { owner: owner, repo: REPO, token: token, login: owner };
 
-      api(auth, 'GET', '/repos/' + owner + '/' + repo)
+      api(auth, 'GET', '/repos/' + owner + '/' + REPO)
         .then(function () {
           return api(auth, 'GET', '/user').then(function (user) {
             auth.login = user.login || owner;
@@ -350,7 +343,6 @@
       const coverPath = post.cover.src;
       const monthFile = 'posts/posts_' + post.date.slice(0, 7) + '.json';
 
-      // Последовательная запись: .md → картинка → JSON → index
       putFile(auth, mdPath, md, 'cms: create post ' + slugVal)
         .then(function () {
           if (!coverFile) return null;
@@ -506,11 +498,14 @@
               type: 'button',
               text: 'Редактировать',
               onclick: function () {
-                fetch('posts/content/' + p.slug + '.md').then(function (r) { return r.text(); }).then(function (md) {
-                  const item = Object.assign({}, p, { content: md });
-                  container.innerHTML = '';
-                  renderPostForm(container, auth, item);
-                });
+                fetch('posts/content/' + encodeURIComponent(p.slug) + '.md')
+                  .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+                  .then(function (md) {
+                    const item = Object.assign({}, p, { content: md });
+                    container.innerHTML = '';
+                    renderPostForm(container, auth, item);
+                  })
+                  .catch(function (err) { alert('Ошибка загрузки: ' + err.message); });
               }
             })
           ]));
@@ -525,11 +520,14 @@
               type: 'button',
               text: 'Редактировать',
               onclick: function () {
-                fetch('projects/content/' + p.slug + '.md').then(function (r) { return r.text(); }).then(function (md) {
-                  const item = Object.assign({}, p, { content: md });
-                  container.innerHTML = '';
-                  renderProjectForm(container, auth, item);
-                });
+                fetch('projects/content/' + encodeURIComponent(p.slug) + '.md')
+                  .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+                  .then(function (md) {
+                    const item = Object.assign({}, p, { content: md });
+                    container.innerHTML = '';
+                    renderProjectForm(container, auth, item);
+                  })
+                  .catch(function (err) { alert('Ошибка загрузки: ' + err.message); });
               }
             })
           ]));

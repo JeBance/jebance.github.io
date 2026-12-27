@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  const PAGE = document.body.dataset.page; // "post" | "project"
+  const PAGE = document.body.dataset.page;
   const IS_POST = PAGE === 'post';
   const IS_PROJECT = PAGE === 'project';
 
@@ -147,7 +147,7 @@
   /* ---------- author ---------- */
   function buildAuthor() {
     const cfg = window.ALPHA || {};
-    const login = (window.ALPHA && window.ALPHA.author) || 'JeBance';
+    const login = cfg.author || 'JeBance';
     const avatar = 'https://github.com/' + login + '.png';
 
     const socials = (cfg.social || []).map(function (s) {
@@ -348,6 +348,33 @@
     ]);
   }
 
+  /* ---------- code copy ---------- */
+  function bindCodeCopy(root) {
+    const blocks = root.querySelectorAll('.highlighter-rouge');
+    blocks.forEach(function (block) {
+      if (block.dataset.copyBound) return;
+      block.dataset.copyBound = '1';
+      const code = block.querySelector('code');
+      if (!code) return;
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'code-copy';
+      btn.textContent = 'Copy';
+      btn.addEventListener('click', function () {
+        navigator.clipboard.writeText(code.textContent).then(function () {
+          btn.textContent = 'Copied';
+          btn.classList.add('is-copied');
+          setTimeout(function () {
+            btn.textContent = 'Copy';
+            btn.classList.remove('is-copied');
+          }, 2000);
+        });
+      });
+      block.appendChild(btn);
+    });
+  }
+
   /* =====================================================
      POST
      ===================================================== */
@@ -359,7 +386,6 @@
     const prev = idx > 0 ? allPosts[idx - 1] : null;
     const next = idx >= 0 && idx < allPosts.length - 1 ? allPosts[idx + 1] : null;
 
-    /* --- шапка --- */
     const head = el('div', { class: 'post-head' });
     head.appendChild(el('div', { class: 'post-head__top' }, [
       el('div', { class: 'post-tags' },
@@ -380,7 +406,6 @@
     head.appendChild(el('h1', { class: 'post-title', text: post.title }));
     if (post.excerpt) head.appendChild(el('p', { class: 'post-description', text: post.excerpt }));
 
-    /* --- обложка --- */
     const cover = post.cover || {};
     const coverWrap = cover.src
       ? el('div', { class: 'post-image' }, [
@@ -394,23 +419,17 @@
         ])
       : null;
 
-    /* --- контент --- */
     const content = el('div', { class: 'post__content', html: html });
     const article = el('article', { class: 'post' }, [content]);
 
-    /* --- share --- */
     const share = buildShare(post);
-
-    /* --- prev/next --- */
     const nav = (prev || next) ? buildNav(prev, next, mainUrl) : null;
 
-    /* --- related --- */
     const relatedAll = getRelated(allPosts, post, 'tags');
     const sidebarRelated = relatedAll.slice(0, 4);
     const bottomRelated = relatedAll.slice(4, 8);
     const bottomList = bottomRelated.length ? bottomRelated : sidebarRelated;
 
-    /* --- сайдбар --- */
     const toc = buildToc(content);
     const author = buildAuthor();
 
@@ -464,7 +483,6 @@
     const sidebar = el('div', { class: 'post-page__sidebar col-4 col-d-12' }, [sidebarInner]);
     const grid = el('div', { class: 'grid grid-gap-7' }, [main, sidebar]);
 
-    /* --- хлебные крошки --- */
     const crumbs = el('nav', { class: 'page-breadcrumb' }, [
       el('a', { href: 'index.html', class: 'page-breadcrumb__item', text: 'Главная' }),
       el('span', { class: 'page-breadcrumb__separator', html: '&gt;' }),
@@ -473,7 +491,6 @@
       el('span', { class: 'page-breadcrumb__item is-active', text: post.title })
     ]);
 
-    /* --- related внизу --- */
     const relatedSection = bottomList.length
       ? el('section', { class: 'section related-posts' }, [
           el('div', { class: 'section__header' }, [
@@ -489,6 +506,8 @@
     root.appendChild(head);
     root.appendChild(grid);
     if (relatedSection) root.appendChild(relatedSection);
+
+    bindCodeCopy(root);
   }
 
   /* =====================================================
@@ -502,7 +521,6 @@
     const prev = idx > 0 ? allProjects[idx - 1] : null;
     const next = idx >= 0 && idx < allProjects.length - 1 ? allProjects[idx + 1] : null;
 
-    /* --- шапка --- */
     const head = el('div', { class: 'project-head' });
     head.appendChild(el('div', { class: 'project-head__top' }, [
       el('div', { class: 'project-labels' },
@@ -517,7 +535,6 @@
     head.appendChild(el('h1', { class: 'project-title', text: project.title }));
     if (project.excerpt) head.appendChild(el('p', { class: 'project-description', text: project.excerpt }));
 
-    /* --- обложка --- */
     const cover = project.cover || {};
     const coverWrap = cover.src
       ? el('div', { class: 'project-image' }, [
@@ -525,17 +542,12 @@
         ])
       : null;
 
-    /* --- контент --- */
     const content = el('div', { class: 'project-content', html: html });
     const article = el('article', { class: 'project' }, [content]);
 
-    /* --- share --- */
     const share = buildShare(project);
-
-    /* --- prev/next --- */
     const nav = (prev || next) ? buildNav(prev, next, mainUrl) : null;
 
-    /* --- сайдбар --- */
     const toc = buildToc(content);
     const author = buildAuthor();
     const links = buildLinks(project);
@@ -560,7 +572,6 @@
     const sidebar = el('div', { class: 'project-page__sidebar col-4 col-d-12' }, [sidebarInner]);
     const grid = el('div', { class: 'grid grid-gap-7' }, [main, sidebar]);
 
-    /* --- хлебные крошки --- */
     const crumbs = el('nav', { class: 'page-breadcrumb' }, [
       el('a', { href: 'index.html', class: 'page-breadcrumb__item', text: 'Главная' }),
       el('span', { class: 'page-breadcrumb__separator', html: '&gt;' }),
@@ -572,6 +583,8 @@
     root.appendChild(crumbs);
     root.appendChild(head);
     root.appendChild(grid);
+
+    bindCodeCopy(root);
   }
 
   /* =====================================================
@@ -587,7 +600,7 @@
     const slug = params.get('slug');
 
     if (!slug) {
-      renderError(root, 'Не указан slug. Откройте, например: ' + (IS_POST ? 'post.html?slug=...' : 'project.html?slug=...'));
+      renderError(root, 'Не указан slug.');
       return;
     }
 
@@ -668,7 +681,7 @@
     } catch (e) {
       html = '<pre>' + escapeHtml(md) + '</pre>';
     }
-    // Обернуть <pre><code> в .highlighter-rouge (для стилей и кнопки Copy)
+
     const tmp = document.createElement('div');
     tmp.innerHTML = html;
     tmp.querySelectorAll('pre > code').forEach(function (code) {
@@ -681,7 +694,17 @@
       hl.appendChild(pre);
       wrap.appendChild(hl);
     });
+
     return tmp.innerHTML;
+  }
+
+  function escapeHtml(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
   }
 
   function setMeta(item) {
