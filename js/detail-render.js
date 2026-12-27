@@ -147,7 +147,8 @@
   /* ---------- author ---------- */
   function buildAuthor() {
     const cfg = window.ALPHA || {};
-    const avatar = 'img/hero.jpg';
+    const login = (window.ALPHA && window.ALPHA.author) || 'JeBance';
+    const avatar = 'https://github.com/' + login + '.png';
 
     const socials = (cfg.social || []).map(function (s) {
       return el('li', {}, [
@@ -661,20 +662,26 @@
   }
 
   function renderMarkdown(md) {
+    let html;
     try {
-      return window.marked ? window.marked.parse(md) : '<pre>' + escapeHtml(md) + '</pre>';
+      html = window.marked ? window.marked.parse(md) : '<pre>' + escapeHtml(md) + '</pre>';
     } catch (e) {
-      return '<pre>' + escapeHtml(md) + '</pre>';
+      html = '<pre>' + escapeHtml(md) + '</pre>';
     }
-  }
-
-  function escapeHtml(str) {
-    return String(str == null ? '' : str)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#039;');
+    // Обернуть <pre><code> в .highlighter-rouge (для стилей и кнопки Copy)
+    const tmp = document.createElement('div');
+    tmp.innerHTML = html;
+    tmp.querySelectorAll('pre > code').forEach(function (code) {
+      const pre = code.parentElement;
+      const wrap = document.createElement('div');
+      wrap.className = 'highlighter-rouge';
+      const hl = document.createElement('div');
+      hl.className = 'highlight';
+      pre.parentNode.insertBefore(wrap, pre);
+      hl.appendChild(pre);
+      wrap.appendChild(hl);
+    });
+    return tmp.innerHTML;
   }
 
   function setMeta(item) {
