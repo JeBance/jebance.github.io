@@ -470,14 +470,10 @@ document.addEventListener("DOMContentLoaded", function() {
   ======================= */
   function bindImageZoom() {
     if (!imagesOverlay) return;
+
     const images = document.querySelectorAll(
       '.post__content img, .page__content img, .project-content img, .gallery__image img, .about-slider__item img'
     );
-
-    const clearOverlay = () => {
-      imagesOverlay.classList.remove('active');
-      imagesOverlay.innerHTML = '';
-    };
 
     const createImageElement = (src) => {
       const img = document.createElement('img');
@@ -491,6 +487,15 @@ document.addEventListener("DOMContentLoaded", function() {
       descriptionElem.classList.add('image-overlay__description');
       return descriptionElem;
     };
+
+    // Закрытие оверлея — вешаем один раз
+    if (!imagesOverlay.dataset.closeBound) {
+      imagesOverlay.dataset.closeBound = '1';
+      imagesOverlay.addEventListener('click', () => {
+        imagesOverlay.classList.remove('active');
+        imagesOverlay.innerHTML = '';
+      });
+    }
 
     images.forEach(image => {
       if (image.dataset.zoomBound) return;
@@ -509,8 +514,6 @@ document.addEventListener("DOMContentLoaded", function() {
         }
       });
     });
-
-    imagesOverlay.addEventListener('click', clearOverlay, { once: true });
   }
 
   bindImageZoom();
