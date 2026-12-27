@@ -12,10 +12,10 @@
     { page: 'home',     label: 'Главная',  href: 'index.html' },
     { page: 'projects', label: 'Проекты',  href: 'projects.html' },
     { page: 'posts',    label: 'Записи',   href: 'posts.html' },
-    { page: 'about',    label: 'About',    href: 'about.html', inDropdown: true },
+    { page: 'about',    label: 'Обо мне',    href: 'about.html', inDropdown: true },
     { page: 'elements', label: 'Элементы', href: 'elements.html', inDropdown: true },
     { page: 'tags',     label: 'Тэги',     href: 'tags.html', inDropdown: true },
-    { page: 'contact',  label: 'Контакты', href: 'admin.html' }
+    { page: 'admin',  label: 'Админка', href: 'admin.html' }
   ];
 
   const SOCIAL = (window.ALPHA && window.ALPHA.social) || [];
