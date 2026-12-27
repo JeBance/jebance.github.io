@@ -16794,3 +16794,54 @@ img.lazy.lazy--loaded {
     line-height: 1.7;
     color: color-mix(in srgb, var(--color-text) 60%, transparent);
 }
+
+/* Скиллы в page__content (about.html) */
+.page__content .skills-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 16px;
+  margin-bottom: 24px;
+}
+
+.page__content .skill-cell {
+  flex: 0 0 calc(50% - 8px);
+  flex-grow: 1;
+  padding: 20px;
+  border-radius: 8px;
+  background: var(--color-bg-alt);
+}
+
+.page__content .skill-cell__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.page__content .skill-cell__header span:last-child {
+  color: color-mix(in srgb, var(--color-text) 40%, transparent);
+  font-size: 13px;
+}
+
+.page__content .skill-bar {
+  height: 4px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--color-bg-panel) 70%, transparent);
+}
+
+.page__content .skill-bar-fill {
+  width: 0;
+  height: 100%;
+  background: var(--color-accent);
+  transition: width 1s ease;
+}
+
+@media (max-width: 768px) {
+  .page__content .skill-cell {
+    flex-basis: 100%;
+  }
+}
