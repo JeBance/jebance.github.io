@@ -16,7 +16,7 @@
   ];
 
   const DROPDOWN = [
-    { page: 'about',    label: 'About',    href: 'about.html' },
+    { page: 'about',    label: 'О себе',    href: 'about.html' },
     { page: 'elements', label: 'Элементы', href: 'elements.html' },
     { page: 'tags',     label: 'Тэги',     href: 'tags.html' }
   ];

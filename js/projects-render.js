@@ -27,7 +27,7 @@
     return el('span', { class: 'project-label', text: label.toUpperCase() });
   }
 
-  function buildCard(p) {
+  function buildCard(p, index) {
     const cover = p.cover || {};
     const url = 'project.html?slug=' + encodeURIComponent(p.slug);
 
@@ -59,8 +59,12 @@
       '<path fill="var(--bg-color)" d="m5.99 16.596l8.192-8.192H7.818v-2h9.778v9.778h-2V9.818L7.403 18.01L5.99 16.596Z"/></svg>'
     });
 
+    const colClass = (index < 2)
+      ? 'col-6 col-t-12'
+      : 'col-4 col-d-6 col-t-12';
+
     return el('article', {
-      class: 'project-card col-6 col-t-12',
+      class: 'project-card ' + colClass,
       dataset: { labels: (p.labels || []).join(',') }
     }, [image, content, arrow]);
   }
@@ -76,8 +80,8 @@
           return;
         }
         grid.innerHTML = '';
-        projects.slice(0, 5).forEach(function (p) {
-          grid.appendChild(buildCard(p));
+        projects.slice(0, 5).forEach(function (p, i) {
+          grid.appendChild(buildCard(p, i));
         });
       })
       .catch(function (err) {
