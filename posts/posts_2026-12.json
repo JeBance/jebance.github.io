@@ -3,6 +3,30 @@
   "month": "2026-12",
   "posts": [
     {
+      "id": "p_2026-12-28_ollama-04026-ускорение-claude-code-и-надёжный-tool-calling-на-mlx",
+      "slug": "ollama-04026-ускорение-claude-code-и-надёжный-tool-calling-на-mlx",
+      "title": "Ollama 0.40.26: ускорение Claude Code и надёжный tool calling на MLX",
+      "excerpt": "Вышел патч-релиз Ollama v0.40.26 от 23–24 декабря 2026 года. Обновление сфокусировано на производительности MLX-рантайма на Apple Silicon и на стабильности интеграции с coding-агентами вроде Claude Code.",
+      "date": "2026-12-28T18:35:24.652Z",
+      "updated": null,
+      "author": "JeBance",
+      "readingTime": 1,
+      "tags": [
+        "ai_tools",
+        "ollama",
+        "llm",
+        "mlx",
+        "claude_code"
+      ],
+      "cover": {
+        "src": "img/posts/ollama-04026-ускорение-claude-code-и-надёжный-tool-calling-на-mlx.webp",
+        "alt": "Ollama 0.40.26: ускорение Claude Code и надёжный tool calling на MLX"
+      },
+      "type": "article",
+      "video": null,
+      "contentUrl": "posts/content/ollama-04026-ускорение-claude-code-и-надёжный-tool-calling-на-mlx.md"
+    },
+    {
       "id": "p_2026-12-28_spacex-впервые-перехватила-обе-ступени-starship-в-одном-полёте",
       "slug": "spacex-впервые-перехватила-обе-ступени-starship-в-одном-полёте",
       "title": "SpaceX впервые перехватила обе ступени Starship в одном полёте",
