@@ -3,6 +3,33 @@
   "year": "2026",
   "projects": [
     {
+      "id": "pr_2026-12-28_telegrab-архиватор-сообщений-telegram",
+      "slug": "telegrab-архиватор-сообщений-telegram",
+      "title": "Telegrab — архиватор сообщений Telegram",
+      "excerpt": "Telegrab — это сервер для автоматического архивирования сообщений из Telegram-чатов. Работает 24/7, сохраняет сообщения в реальном времени, предоставляет REST API и WebSocket для уведомлений.",
+      "date": "2026-12-28T15:47:57.580Z",
+      "updated": null,
+      "author": "JeBance",
+      "labels": [
+        "python",
+        "sqlite",
+        "telethon",
+        "telegram",
+        "termux"
+      ],
+      "cover": {
+        "src": "img/projects/telegrab-архиватор-сообщений-telegram.webp",
+        "alt": "Telegrab — архиватор сообщений Telegram"
+      },
+      "type": "project",
+      "links": {
+        "repo": "https://github.com/JeBance/telegrab",
+        "demo": null,
+        "website": null
+      },
+      "contentUrl": "projects/content/telegrab-архиватор-сообщений-telegram.md"
+    },
+    {
       "id": "pr_2026-12-28_ai-journalist-it-новости",
       "slug": "ai-journalist-it-новости",
       "title": "AI Journalist — IT-новости",
