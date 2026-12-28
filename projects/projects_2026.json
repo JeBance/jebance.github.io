@@ -3,6 +3,35 @@
   "year": "2026",
   "projects": [
     {
+      "id": "pr_2026-12-28_генеалогическое-древо-pwa-приложение",
+      "slug": "генеалогическое-древо-pwa-приложение",
+      "title": "Генеалогическое древо - PWA приложение",
+      "excerpt": "Прогрессивное веб-приложение (PWA) для создания и редактирования генеалогического древа. Работает полностью на стороне клиента без необходимости в серверной базе данных.",
+      "date": "2026-12-28T15:04:34.823Z",
+      "updated": null,
+      "author": "JeBance",
+      "labels": [
+        "html",
+        "css",
+        "javascript",
+        "indexeddb",
+        "svg",
+        "pwa",
+        "github"
+      ],
+      "cover": {
+        "src": "img/projects/генеалогическое-древо-pwa-приложение.webp",
+        "alt": "Генеалогическое древо - PWA приложение"
+      },
+      "type": "project",
+      "links": {
+        "repo": "https://github.com/JeBance/family-tree",
+        "demo": null,
+        "website": "https://jebance.github.io/family-tree/"
+      },
+      "contentUrl": "projects/content/генеалогическое-древо-pwa-приложение.md"
+    },
+    {
       "id": "pr_2026-12-28_smartsharepy-файловый-сервер-для-termuxandroid-на-python",
       "slug": "smartsharepy-файловый-сервер-для-termuxandroid-на-python",
       "title": "SmartShare.py — файловый сервер для Termux/Android на Python.",
