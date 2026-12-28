@@ -3,6 +3,33 @@
   "year": "2026",
   "projects": [
     {
+      "id": "pr_2026-12-28_youtube-downloader-bot",
+      "slug": "youtube-downloader-bot",
+      "title": "YouTube Downloader Bot",
+      "excerpt": "Telegram-бот для загрузки видео из YouTube с поддержкой кэширования, выбора качества и поиска по ключевым словам.",
+      "date": "2026-12-28T15:56:33.319Z",
+      "updated": null,
+      "author": "JeBance",
+      "labels": [
+        "python",
+        "bot",
+        "tdlib",
+        "telegram",
+        "youtube"
+      ],
+      "cover": {
+        "src": "img/projects/youtube-downloader-bot.webp",
+        "alt": "YouTube Downloader Bot"
+      },
+      "type": "project",
+      "links": {
+        "repo": "https://github.com/JeBance/youtube-downloader-bot",
+        "demo": null,
+        "website": null
+      },
+      "contentUrl": "projects/content/youtube-downloader-bot.md"
+    },
+    {
       "id": "pr_2026-12-28_telegrab-архиватор-сообщений-telegram",
       "slug": "telegrab-архиватор-сообщений-telegram",
       "title": "Telegrab — архиватор сообщений Telegram",
