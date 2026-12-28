@@ -3,6 +3,33 @@
   "year": "2026",
   "projects": [
     {
+      "id": "pr_2026-12-28_smartsharepy-файловый-сервер-для-termuxandroid-на-python",
+      "slug": "smartsharepy-файловый-сервер-для-termuxandroid-на-python",
+      "title": "SmartShare.py — файловый сервер для Termux/Android на Python.",
+      "excerpt": "Лёгкий файловый сервер для Termux/Android на чистой стандартной библиотеке Python. Раздаёт выбранные папки по Wi-Fi — открывается в браузере с любого устройства в той же сети.",
+      "date": "2026-12-28T14:06:57.840Z",
+      "updated": null,
+      "author": "JeBance",
+      "labels": [
+        "python",
+        "wifi",
+        "share",
+        "termux",
+        "android"
+      ],
+      "cover": {
+        "src": "img/projects/smartsharepy-файловый-сервер-для-termuxandroid-на-python.webp",
+        "alt": "SmartShare.py — файловый сервер для Termux/Android на Python."
+      },
+      "type": "project",
+      "links": {
+        "repo": "https://github.com/JeBance/SmartShare.py",
+        "demo": null,
+        "website": "https://jebance.github.io/SmartShare.py/"
+      },
+      "contentUrl": "projects/content/smartsharepy-файловый-сервер-для-termuxandroid-на-python.md"
+    },
+    {
       "id": "pr_2026-12-20_stories-from-the-command-line",
       "slug": "stories-from-the-command-line",
       "title": "Stories From the Command Line",
@@ -10,7 +37,11 @@
       "date": "2026-12-20T12:00:00+00:00",
       "updated": null,
       "author": "JeBance",
-      "labels": ["linux", "cli", "writing"],
+      "labels": [
+        "linux",
+        "cli",
+        "writing"
+      ],
       "cover": {
         "src": "img/projects/stories-from-the-command-line.webp",
         "alt": "Stories From the Command Line",
