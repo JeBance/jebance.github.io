@@ -3,6 +3,34 @@
   "year": "2026",
   "projects": [
     {
+      "id": "pr_2026-12-28_stopadware-приложение-для-генерации-файла-hosts",
+      "slug": "stopadware-приложение-для-генерации-файла-hosts",
+      "title": "StopAdware — приложение для генерации файла hosts",
+      "excerpt": "Приложение собирает список вредоносных сайтов из публичных источников и формирует файл hosts.",
+      "date": "2026-12-28T15:19:14.759Z",
+      "updated": null,
+      "author": "JeBance",
+      "labels": [
+        "html",
+        "css",
+        "javascript",
+        "pwa",
+        "github",
+        "hosts"
+      ],
+      "cover": {
+        "src": "img/projects/stopadware-приложение-для-генерации-файла-hosts.webp",
+        "alt": "StopAdware — приложение для генерации файла hosts"
+      },
+      "type": "project",
+      "links": {
+        "repo": "https://github.com/JeBance/StopAdwarePWA",
+        "demo": null,
+        "website": "https://jebance.github.io/StopAdwarePWA/"
+      },
+      "contentUrl": "projects/content/stopadware-приложение-для-генерации-файла-hosts.md"
+    },
+    {
       "id": "pr_2026-12-28_генеалогическое-древо-pwa-приложение",
       "slug": "генеалогическое-древо-pwa-приложение",
       "title": "Генеалогическое древо - PWA приложение",
