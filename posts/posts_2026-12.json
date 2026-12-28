@@ -3,6 +3,29 @@
   "month": "2026-12",
   "posts": [
     {
+      "id": "p_2026-12-28_bitcoin-core-v270-новые-функции-и-оптимизации-производительности",
+      "slug": "bitcoin-core-v270-новые-функции-и-оптимизации-производительности",
+      "title": "Bitcoin Core v27.0: новые функции и оптимизации производительности",
+      "excerpt": "Команда Bitcoin Core выпустила мажорное обновление клиента, которое включает ряд новых функций, исправлений ошибок и значительных улучшений производительности сети.",
+      "date": "2026-12-28T17:39:10.589Z",
+      "updated": null,
+      "author": "JeBance",
+      "readingTime": 1,
+      "tags": [
+        "cryptocurrency",
+        "bitcoin",
+        "blockchain",
+        "devops"
+      ],
+      "cover": {
+        "src": "img/posts/bitcoin-core-v270-новые-функции-и-оптимизации-производительности.webp",
+        "alt": "Bitcoin Core v27.0: новые функции и оптимизации производительности"
+      },
+      "type": "article",
+      "video": null,
+      "contentUrl": "posts/content/bitcoin-core-v270-новые-функции-и-оптимизации-производительности.md"
+    },
+    {
       "id": "p_2026-12-28_php-84-property-hooks-и-асимметричная-видимость",
       "slug": "php-84-property-hooks-и-асимметричная-видимость",
       "title": "PHP 8.4: Property Hooks и асимметричная видимость",
