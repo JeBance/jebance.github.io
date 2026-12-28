@@ -3,6 +3,29 @@
   "month": "2026-12",
   "posts": [
     {
+      "id": "p_2026-12-28_php-84-property-hooks-и-асимметричная-видимость",
+      "slug": "php-84-property-hooks-и-асимметричная-видимость",
+      "title": "PHP 8.4: Property Hooks и асимметричная видимость",
+      "excerpt": "Вышел мажорный релиз PHP 8.4, который приносит одни из самых ожидаемых изменений в объектно-ориентированную модель языка. Главные нововведения — Property Hooks и асимметричная видимость свойств — закрывают давние пробелы в инкапсуляции и делают код более декларативным.",
+      "date": "2026-12-28T17:32:29.237Z",
+      "updated": null,
+      "author": "JeBance",
+      "readingTime": 1,
+      "tags": [
+        "php",
+        "backend",
+        "programming",
+        "oop"
+      ],
+      "cover": {
+        "src": "img/posts/php-84-property-hooks-и-асимметричная-видимость.webp",
+        "alt": "PHP 8.4: Property Hooks и асимметричная видимость"
+      },
+      "type": "article",
+      "video": null,
+      "contentUrl": "posts/content/php-84-property-hooks-и-асимметричная-видимость.md"
+    },
+    {
       "id": "p_2026-12-28_nodejs-выпустил-экстренные-security-патчи-для-активных-веток",
       "slug": "nodejs-выпустил-экстренные-security-патчи-для-активных-веток",
       "title": "Node.js выпустил экстренные security-патчи для активных веток",
