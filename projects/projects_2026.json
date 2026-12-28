@@ -102,7 +102,12 @@
         "javascript",
         "pwa",
         "github",
-        "hosts"
+        "hosts",
+        "json",
+        "ad",
+        "block",
+        "malware",
+        "spam"
       ],
       "cover": {
         "src": "img/projects/stopadware-приложение-для-генерации-файла-hosts.webp",
