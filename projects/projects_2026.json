@@ -136,7 +136,9 @@
         "indexeddb",
         "svg",
         "pwa",
-        "github"
+        "github",
+        "serverless",
+        "json"
       ],
       "cover": {
         "src": "img/projects/генеалогическое-древо-pwa-приложение.webp",
