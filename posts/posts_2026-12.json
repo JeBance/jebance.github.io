@@ -3,6 +3,30 @@
   "month": "2026-12",
   "posts": [
     {
+      "id": "p_2026-12-28_spacex-впервые-перехватила-обе-ступени-starship-в-одном-полёте",
+      "slug": "spacex-впервые-перехватила-обе-ступени-starship-в-одном-полёте",
+      "title": "SpaceX впервые перехватила обе ступени Starship в одном полёте",
+      "excerpt": "Компания SpaceX совершила исторический прорыв в ракетостроении: во время 16-го испытательного полёта Starship удалось вернуть и поймать обе основные ступени — ускоритель Super Heavy и корабль Ship.",
+      "date": "2026-12-28T18:02:16.440Z",
+      "updated": null,
+      "author": "JeBance",
+      "readingTime": 1,
+      "tags": [
+        "hardware",
+        "spacex",
+        "rocketry",
+        "elonmusk",
+        "technology"
+      ],
+      "cover": {
+        "src": "img/posts/spacex-впервые-перехватила-обе-ступени-starship-в-одном-полёте.webp",
+        "alt": "SpaceX впервые перехватила обе ступени Starship в одном полёте"
+      },
+      "type": "article",
+      "video": null,
+      "contentUrl": "posts/content/spacex-впервые-перехватила-обе-ступени-starship-в-одном-полёте.md"
+    },
+    {
       "id": "p_2026-12-28_bitcoin-core-v270-новые-функции-и-оптимизации-производительности",
       "slug": "bitcoin-core-v270-новые-функции-и-оптимизации-производительности",
       "title": "Bitcoin Core v27.0: новые функции и оптимизации производительности",
