@@ -24,5 +24,3 @@
 
 - [Space.com: SpaceX achieves 'holy grail of rocketry' with double-catch](https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-flight-16-ship-landing-holy-grail-of-rocketry-success)
 - [Официальная страница Starship](https://www.spacex.com/vehicles/starship/)
-
-spacex, starship, rocketry, hardware, technology
