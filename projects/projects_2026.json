@@ -3,6 +3,38 @@
   "year": "2026",
   "projects": [
     {
+      "id": "pr_2026-12-28_ai-journalist-it-новости",
+      "slug": "ai-journalist-it-новости",
+      "title": "AI Journalist — IT-новости",
+      "excerpt": "Автоматический AI-журналист: публикация IT-новостей в Telegram-канал с архивом на сайте.",
+      "date": "2026-12-28T15:27:22.786Z",
+      "updated": null,
+      "author": "JeBance",
+      "labels": [
+        "ai",
+        "bot",
+        "telegram",
+        "news",
+        "journalist",
+        "python",
+        "javascript",
+        "css",
+        "indexeddb",
+        "github"
+      ],
+      "cover": {
+        "src": "img/projects/ai-journalist-it-новости.webp",
+        "alt": "AI Journalist — IT-новости"
+      },
+      "type": "project",
+      "links": {
+        "repo": "https://github.com/JeBance/AI-journalist",
+        "demo": null,
+        "website": "http://ai.jebance.ru/"
+      },
+      "contentUrl": "projects/content/ai-journalist-it-новости.md"
+    },
+    {
       "id": "pr_2026-12-28_stopadware-приложение-для-генерации-файла-hosts",
       "slug": "stopadware-приложение-для-генерации-файла-hosts",
       "title": "StopAdware — приложение для генерации файла hosts",
