@@ -3,6 +3,30 @@
   "month": "2026-12",
   "posts": [
     {
+      "id": "p_2026-12-30_kubernetes-138-pod-level-ресурсы-стабильны-dynamic-containers-в-альфе",
+      "slug": "kubernetes-138-pod-level-ресурсы-стабильны-dynamic-containers-в-альфе",
+      "title": "Kubernetes 1.38: pod-level ресурсы стабильны, Dynamic Containers в альфе",
+      "excerpt": "Вышел Kubernetes 1.38 «The Lotus of the Heart» с 69 улучшениями: 12 перешли в stable, 28 в beta, 29 в alpha. Ключевые изменения касаются управления ресурсами подов и возможности добавлять контейнеры в работающий под.",
+      "date": "2026-12-30T11:17:54.060Z",
+      "updated": null,
+      "author": "JeBance",
+      "readingTime": 1,
+      "tags": [
+        "devops",
+        "kubernetes",
+        "k8s",
+        "containers",
+        "infrastructure"
+      ],
+      "cover": {
+        "src": "img/posts/kubernetes-138-pod-level-ресурсы-стабильны-dynamic-containers-в-альфе.webp",
+        "alt": "Kubernetes 1.38: pod-level ресурсы стабильны, Dynamic Containers в альфе"
+      },
+      "type": "article",
+      "video": null,
+      "contentUrl": "posts/content/kubernetes-138-pod-level-ресурсы-стабильны-dynamic-containers-в-альфе.md"
+    },
+    {
       "id": "p_2026-12-30_северная-корея-похитила-рекордные-7-млрд-в-криптовалюте-за-2026-год",
       "slug": "северная-корея-похитила-рекордные-7-млрд-в-криптовалюте-за-2026-год",
       "title": "Северная Корея похитила рекордные $7 млрд в криптовалюте за 2026 год",
