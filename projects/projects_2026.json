@@ -3,6 +3,33 @@
   "year": "2026",
   "projects": [
     {
+      "id": "pr_2026-12-30_dedupepy-ищем-дубликаты-файлов-по-содержимому",
+      "slug": "dedupepy-ищем-дубликаты-файлов-по-содержимому",
+      "title": "dedupe.py: ищем дубликаты файлов по содержимому",
+      "excerpt": "Поиск дубликатов файлов на смартфоне (Android/Termux) по содержимому (SHA-256). Находит одинаковые файлы, даже если они называются по-разному, и перемещает лишние копии в карантин _duplicates, ничего не удаляя безвозвратно.",
+      "date": "2026-12-30T09:35:48.948Z",
+      "updated": null,
+      "author": "JeBance",
+      "labels": [
+        "python",
+        "termux",
+        "android",
+        "files",
+        "tools"
+      ],
+      "cover": {
+        "src": "img/projects/dedupepy-ищем-дубликаты-файлов-по-содержимому.webp",
+        "alt": "dedupe.py: ищем дубликаты файлов по содержимому"
+      },
+      "type": "project",
+      "links": {
+        "repo": "https://github.com/JeBance/dedupe.py",
+        "demo": null,
+        "website": null
+      },
+      "contentUrl": "projects/content/dedupepy-ищем-дубликаты-файлов-по-содержимому.md"
+    },
+    {
       "id": "pr_2026-12-28_smartsharepy-файловый-сервер-для-termuxandroid-на-python",
       "slug": "smartsharepy-файловый-сервер-для-termuxandroid-на-python",
       "title": "SmartShare.py — файловый сервер для Termux/Android на Python.",
